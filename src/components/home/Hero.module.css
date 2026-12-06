@@ -1,0 +1,614 @@
+.heroSection {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.85rem, 2.2vh, 2rem);
+  background-color: var(--vlegal-black-forest);
+  overflow: hidden;
+  min-height: calc(100svh - 74px);
+  padding-top: calc(var(--vlegal-nav-height-desktop) + clamp(0.75rem, 3.8vh, 3.5rem));
+}
+
+/* Textured Heritage-Olive Monolithic UAE Architectural Backdrop */
+.atmosphereLayer {
+  position: absolute;
+  inset: -4% 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.studioBackdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vlegal-black-forest);
+  background-image: url('/images/hero/arch-difc-monolith.webp');
+  background-position: 50% 34%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.peripheralVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to right,
+      rgba(7, 16, 11, 0.7) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(7, 16, 11, 0.7) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(7, 16, 11, 0.42) 0%,
+      transparent 20%,
+      transparent 66%,
+      rgba(7, 16, 11, 0.92) 100%
+    );
+}
+
+/* Monumental Asymmetric Staggered H1 Layer in normal flow behind portrait (cannot overlap foreground stage) */
+.monumentWrap {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.monumentH1 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-playfair);
+  font-weight: 900;
+  font-size: clamp(4.6rem, 8.4vw, 8.1rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 221, 0.9);
+  text-shadow: 0 12px 44px rgba(7, 16, 11, 0.76);
+  user-select: none;
+}
+
+.monumentFirst {
+  align-self: flex-start;
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.monumentLast {
+  align-self: flex-end;
+  margin-right: 0;
+  margin-top: 0.08em;
+  color: rgba(238, 232, 221, 0.84);
+  white-space: nowrap;
+}
+
+/* Photographic Film Grain unified over backdrop & portrait */
+.filmGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.032;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Independent Full-Bleed Portrait Layer in Front of VISHAL TINANI plane */
+.portraitLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  bottom: 0;
+  margin-inline: auto;
+  width: clamp(680px, 56vw, 880px);
+  height: calc(100% - 10px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.portraitImg {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: top center;
+  filter: contrast(1.03) brightness(0.97);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.56) 75%,
+    rgba(0, 0, 0, 0.12) 90%,
+    transparent 98%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.56) 75%,
+    rgba(0, 0, 0, 0.12) 90%,
+    transparent 98%
+  );
+}
+
+.lowerShadowScrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--vlegal-black-forest) 12%,
+    rgba(7, 16, 11, 0.86) 42%,
+    rgba(7, 16, 11, 0.34) 76%,
+    transparent 100%
+  );
+}
+
+/* Foreground Editorial Stage */
+.editorialStage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 240px) minmax(0, 345px);
+  grid-template-areas: 'copy honours outcomes';
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  padding-bottom: 1.45rem;
+}
+
+.copyCluster {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.editorialLabel {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--vlegal-soft-jade);
+  margin-bottom: 0.45rem;
+}
+
+.subheadline {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 2.5vw, 2.45rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--vlegal-ivory);
+  margin-bottom: 0.58rem;
+  text-shadow: 0 4px 24px rgba(7, 16, 11, 0.9);
+}
+
+.description {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  line-height: 1.54;
+  color: var(--vlegal-text-body);
+  max-width: 41ch;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 18px rgba(7, 16, 11, 0.92);
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+}
+
+/* Center Personal Honours Column */
+.honoursCluster {
+  grid-area: honours;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  padding-left: 1rem;
+  padding-bottom: 0.12rem;
+  border-left: 1px solid var(--vlegal-hairline-jade);
+  text-shadow: 0 2px 16px rgba(7, 16, 11, 0.95);
+}
+
+.honoursKicker {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.honoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.honourItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.honourMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.honourAttr {
+  display: none;
+}
+
+.honourTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 0.96875rem;
+  line-height: 1.18;
+  color: var(--vlegal-ivory);
+}
+
+.honourMeta {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--vlegal-text-muted);
+}
+
+.mobilePeriod {
+  display: none;
+}
+
+.outcomesCluster {
+  grid-area: outcomes;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.12rem;
+}
+
+/* Laptop 1024px - 1340px */
+@media (max-width: 1340px) and (min-width: 961px) {
+  .monumentH1 {
+    font-size: clamp(3.9rem, 7.6vw, 6.7rem);
+  }
+
+  .portraitLayer {
+    width: clamp(560px, 50vw, 720px);
+  }
+
+  .editorialStage {
+    grid-template-columns: minmax(0, 380px) minmax(0, 210px) minmax(0, 315px);
+    gap: 1.15rem;
+  }
+
+  .subheadline {
+    font-size: clamp(1.6rem, 2.1vw, 2rem);
+  }
+
+  .description {
+    font-size: 0.84375rem;
+    margin-bottom: 1.05rem;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 961px) {
+  .monumentH1 {
+    font-size: clamp(3.4rem, 6.8vw, 4.7rem);
+  }
+
+  .portraitLayer {
+    width: clamp(480px, 47vw, 580px);
+  }
+
+  .editorialStage {
+    grid-template-columns: minmax(0, 330px) minmax(0, 185px) minmax(0, 275px);
+    gap: 0.9rem;
+  }
+
+  .subheadline {
+    font-size: 1.5rem;
+  }
+
+  .description {
+    font-size: 0.8125rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .honourTitle {
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile & Tablet Editorial Cover Redesign (<= 960px) */
+@media (max-width: 960px) {
+  .heroSection {
+    min-height: auto;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: 52px;
+    padding-bottom: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .atmosphereLayer {
+    position: fixed;
+    inset: 0;
+  }
+
+  .studioBackdrop {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(7, 16, 11, 0.34) 0%,
+        transparent 18%,
+        rgba(7, 16, 11, 0.62) 56%,
+        rgba(7, 16, 11, 0.96) 82%,
+        var(--vlegal-black-forest) 100%
+      ),
+      url('/images/hero/arch-difc-monolith.webp') 50% 18% / cover no-repeat;
+  }
+
+  .portraitLayer {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    margin-inline: auto;
+    width: 100%;
+    height: clamp(410px, 54svh, 520px);
+    overflow: visible;
+    align-items: flex-start;
+    z-index: 2;
+    order: 0;
+  }
+
+  .portraitLayer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -28px;
+    height: 48%;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+      to top,
+      rgba(7, 16, 11, 0.96) 14%,
+      rgba(7, 16, 11, 0.72) 52%,
+      transparent 100%
+    );
+  }
+
+  .portraitImg {
+    height: 112%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: top center;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.68) 76%,
+      rgba(0, 0, 0, 0.16) 90%,
+      transparent 99%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.68) 76%,
+      rgba(0, 0, 0, 0.16) 90%,
+      transparent 99%
+    );
+  }
+
+  .lowerShadowScrim {
+    display: none;
+  }
+
+  /* Monumental VISHAL TINANI. overlapping Vishal's lower jacket */
+  .monumentWrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -116px;
+    margin-bottom: 0.72rem;
+    order: 1;
+  }
+
+  .monumentH1 {
+    font-size: clamp(3.3rem, 18.8vw, 5.15rem);
+    line-height: 0.85;
+    letter-spacing: -0.028em;
+    color: var(--vlegal-ivory);
+    text-shadow: 0 8px 34px rgba(7, 16, 11, 0.92);
+  }
+
+  .monumentFirst,
+  .monumentLast {
+    align-self: flex-start;
+    margin: 0;
+    color: var(--vlegal-ivory);
+  }
+
+  .mobilePeriod {
+    display: inline;
+  }
+
+  .editorialStage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      'copy'
+      'honours'
+      'outcomes';
+    align-items: start;
+    gap: 0;
+    margin-top: 0;
+    padding-bottom: 0;
+    order: 2;
+  }
+
+  .editorialLabel {
+    margin-bottom: 0.42rem;
+  }
+
+  .subheadline {
+    font-size: clamp(1.55rem, 6.4vw, 2.05rem);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .description {
+    font-size: 0.875rem;
+    max-width: 40ch;
+    margin-bottom: 1.15rem;
+  }
+
+  .ctaGroup {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .primaryCta {
+    width: auto;
+    min-height: 44px;
+    padding: 0.72rem 1.35rem;
+  }
+
+  .secondaryCta {
+    min-height: 44px;
+  }
+
+  /* Dedicated single-column prestige Personal Honours */
+  .honoursCluster {
+    border-left: none;
+    padding-left: 0;
+    padding-top: 2rem;
+    padding-bottom: 0;
+    gap: 0.75rem;
+  }
+
+  .honoursKicker {
+    font-size: 0.71875rem;
+    margin-bottom: 0;
+  }
+
+  .honoursList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .honourItem {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--vlegal-hairline-jade);
+  }
+
+  .honourItem:last-child {
+    border-bottom: 1px solid var(--vlegal-hairline-jade);
+  }
+
+  .honourAttr {
+    display: block;
+    font-size: 0.78125rem;
+    color: var(--vlegal-text-muted);
+    line-height: 1.35;
+  }
+
+  .honourTitle {
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  .honourMeta {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--vlegal-soft-jade);
+    font-variant-numeric: lining-nums tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .honourDesktopSep {
+    display: none;
+  }
+
+  .outcomesCluster {
+    padding-top: 2.1rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .monumentWrap {
+    margin-top: -108px;
+  }
+
+  .monumentH1 {
+    font-size: clamp(3.1rem, 18.8vw, 4.75rem);
+  }
+
+  .honourTitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .portraitLayer {
+    height: clamp(330px, 50svh, 390px);
+  }
+
+  .monumentWrap {
+    margin-top: -88px;
+    margin-bottom: 0.55rem;
+  }
+
+  .monumentH1 {
+    font-size: clamp(2.8rem, 17.6vw, 3.35rem);
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .primaryCta {
+    width: 100%;
+  }
+
+  .honourTitle {
+    font-size: 1.03125rem;
+  }
+}

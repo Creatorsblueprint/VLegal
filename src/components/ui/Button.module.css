@@ -1,0 +1,73 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.82rem 1.6rem;
+  border-radius: var(--vlegal-radius-sharp);
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--vlegal-transition-fast),
+    color var(--vlegal-transition-fast),
+    border-color var(--vlegal-transition-fast),
+    transform var(--vlegal-transition-fast);
+  cursor: pointer;
+}
+
+.label {
+  display: inline-block;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--vlegal-transition-fast);
+}
+
+/* Primary Consultation CTA: Warm Ivory Fill with Black Forest Ink */
+.primary {
+  background-color: var(--vlegal-ivory);
+  color: var(--vlegal-black-forest);
+  border: 1px solid var(--vlegal-ivory);
+}
+
+.primary:hover {
+  background-color: var(--vlegal-ivory-peak);
+  border-color: var(--vlegal-ivory-peak);
+  transform: translateY(-1px);
+}
+
+.primary:hover .icon {
+  transform: translateX(3px);
+}
+
+/* Understated Editorial Secondary Link (No box, subtle bottom hairline) */
+.editorialLink {
+  min-height: 40px;
+  padding: 0.4rem 0;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(110, 116, 86, 0.42);
+  border-radius: 0;
+  color: var(--vlegal-text-body);
+}
+
+.editorialLink:hover {
+  color: var(--vlegal-ivory);
+  border-bottom-color: var(--vlegal-soft-jade);
+}
+
+.editorialLink:hover .icon {
+  transform: translateX(3px);
+}

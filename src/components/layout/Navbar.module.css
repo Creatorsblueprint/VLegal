@@ -1,0 +1,243 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: 100%;
+  height: var(--vlegal-nav-height-desktop);
+  background: transparent;
+  transition:
+    background-color var(--vlegal-transition-med),
+    backdrop-filter var(--vlegal-transition-med);
+}
+
+.headerScrolled {
+  background: rgba(7, 16, 11, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.leftCluster {
+  display: flex;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.clusterSep {
+  width: 1px;
+  height: 16px;
+  background-color: var(--vlegal-hairline-jade);
+}
+
+.centerPassage {
+  min-width: 240px;
+  pointer-events: none;
+}
+
+.rightCluster {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.clusterNav {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.navLink {
+  position: relative;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--vlegal-text-body);
+  padding-block: 0.25rem;
+  transition: color var(--vlegal-transition-fast);
+  white-space: nowrap;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--vlegal-soft-jade);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--vlegal-transition-fast);
+}
+
+.navLink:hover {
+  color: var(--vlegal-ivory);
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+}
+
+.navConsultLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--vlegal-ivory);
+  border: 1px solid rgba(238, 232, 221, 0.24);
+  border-radius: var(--vlegal-radius-sharp);
+  transition:
+    background-color var(--vlegal-transition-fast),
+    color var(--vlegal-transition-fast),
+    border-color var(--vlegal-transition-fast);
+  white-space: nowrap;
+}
+
+.navArrow {
+  transition: transform var(--vlegal-transition-fast);
+}
+
+.navConsultLink:hover {
+  background-color: var(--vlegal-ivory);
+  border-color: var(--vlegal-ivory);
+  color: var(--vlegal-black-forest);
+}
+
+.navConsultLink:hover .navArrow {
+  transform: translateX(2.5px);
+}
+
+.splitRuleWrap {
+  pointer-events: none;
+}
+
+.splitRule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(110, 116, 86, 0.26) 0%,
+    rgba(110, 116, 86, 0.14) 26%,
+    transparent 36%,
+    transparent 64%,
+    rgba(110, 116, 86, 0.14) 74%,
+    rgba(110, 116, 86, 0.26) 100%
+  );
+}
+
+.mobileToggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -0.5rem;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--vlegal-ivory);
+  transition: color var(--vlegal-transition-fast);
+}
+
+.mobileToggle:hover,
+.mobileToggle:focus-visible {
+  color: var(--vlegal-soft-jade);
+}
+
+.burgerLines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.burgerTop {
+  width: 22px;
+  height: 1.5px;
+  background-color: currentColor;
+  display: block;
+}
+
+.burgerBot {
+  width: 15px;
+  height: 1.5px;
+  background-color: currentColor;
+  display: block;
+}
+
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .leftCluster {
+    gap: 1rem;
+  }
+
+  .rightCluster,
+  .navList {
+    gap: 1.15rem;
+  }
+
+  .centerPassage {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header {
+    height: 58px;
+  }
+
+  .inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    height: 29px;
+  }
+
+  .clusterSep,
+  .clusterNav,
+  .navConsultLink,
+  .centerPassage,
+  .splitRuleWrap {
+    display: none;
+  }
+
+  .rightCluster {
+    justify-content: flex-end;
+    grid-column: 3;
+  }
+
+  .mobileToggle {
+    display: inline-flex;
+  }
+}

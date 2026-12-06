@@ -1,0 +1,63 @@
+/* ==========================================================================
+   VLegal Heritage-Forest Architectural Studio Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Core 5 VLegal Architectural Studio & Accent Palette */
+  --vlegal-black-forest: #07100B;
+  --vlegal-deep-olive: #162418;
+  --vlegal-heritage-olive: #37412D;
+  --vlegal-muted-moss: #6E7456;
+  --vlegal-ivory: #EEE8DD;
+
+  /* Derived Contrast & Atmospheric Hierarchy */
+  --vlegal-ivory-peak: #F7F3EC;
+  --vlegal-text-body: #CDC8BE;
+  --vlegal-text-muted: #939B84;
+  --vlegal-soft-jade: #9BA388;
+  --vlegal-soft-jade-bright: #9BA388;
+  --vlegal-hairline: rgba(110, 116, 86, 0.22);
+  --vlegal-hairline-jade: rgba(110, 116, 86, 0.38);
+  --vlegal-hairline-strong: rgba(238, 232, 221, 0.26);
+
+  /* Semantic Aliases */
+  --vlegal-royal-forest: #162418;
+  --vlegal-deep-jade: #37412D;
+  --vlegal-heritage-green: #6E7456;
+  --vlegal-midnight: #07100B;
+  --vlegal-royal: #162418;
+  --vlegal-emerald: #37412D;
+  --vlegal-sage: #9BA388;
+  --vlegal-silver: #CDC8BE;
+
+  /* Typography */
+  --font-bodoni: 'Bodoni Moda', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-bricolage: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --font-vlegal-display: 'Playfair Display', Georgia, serif;
+  --font-vlegal-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Spacing */
+  --vlegal-container-max: 1420px;
+  --vlegal-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+  --vlegal-nav-height-desktop: 78px;
+  --vlegal-nav-height-mobile: 62px;
+  --vlegal-radius-sharp: 2px;
+
+  /* Motion */
+  --vlegal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vlegal-transition-fast: 240ms var(--vlegal-ease);
+  --vlegal-transition-med: 460ms var(--vlegal-ease);
+
+  /* Daydream Proposal Shell Tokens (Isolated to /design-proposal) */
+  --dd-cream: #F7F1E7;
+  --dd-paper: #FAF6F0;
+  --dd-blob: #EFE5D8;
+  --dd-border: #E2D5C4;
+  --dd-ink: #111111;
+  --dd-ink-body: #3A3835;
+  --dd-ink-muted: #635F59;
+  --dd-blueprint: #064EF5;
+  --font-dd-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-dd-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+}

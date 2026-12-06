@@ -1,0 +1,132 @@
+.pressSection {
+  position: relative;
+  width: 100%;
+  background-color: var(--vlegal-black-forest);
+  padding-block: 0.05rem 1rem;
+  z-index: 6;
+}
+
+.pressInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.topRule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(110, 116, 86, 0.12),
+    rgba(110, 116, 86, 0.34),
+    rgba(110, 116, 86, 0.12)
+  );
+}
+
+.pressRow {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-top: 0.2rem;
+}
+
+.label {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+  flex-shrink: 0;
+}
+
+.publications {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 2rem;
+}
+
+.pubLink {
+  color: var(--vlegal-text-muted);
+  transition: color var(--vlegal-transition-fast);
+  display: inline-block;
+  padding-block: 0.1rem;
+}
+
+.pubLink:hover {
+  color: var(--vlegal-ivory);
+}
+
+.editorial-serif {
+  font-family: var(--font-playfair);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.condensed-caps {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.architectural-sans {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.classic-serif {
+  font-family: var(--font-bodoni);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 960px) {
+  .pressSection {
+    background-color: transparent;
+    padding-block: 2.1rem 2rem;
+  }
+
+  .pressInner {
+    gap: 0.9rem;
+  }
+
+  .pressRow {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .publications {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: start;
+    gap: 0.65rem 1.25rem;
+    width: 100%;
+  }
+
+  .pubLink {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .editorial-serif {
+    font-size: 1.08rem;
+  }
+
+  .classic-serif {
+    font-size: 1.05rem;
+  }
+
+  .condensed-caps,
+  .architectural-sans {
+    font-size: 0.78125rem;
+  }
+}
