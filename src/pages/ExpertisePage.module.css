@@ -1,0 +1,576 @@
+.pageMain {
+  position: relative;
+  z-index: 5;
+  background-color: var(--vlegal-black-forest);
+}
+
+/* ==========================================================================
+   HERO BAND
+   ========================================================================== */
+
+.heroBand {
+  background: radial-gradient(
+    ellipse 78% 70% at 50% 0%,
+    #19281C 0%,
+    #0C170F 54%,
+    #07100B 100%
+  );
+  padding-top: calc(var(--vlegal-nav-height-desktop) + clamp(2.25rem, 4.5vw, 3.75rem));
+  padding-bottom: clamp(3rem, 5.5vw, 4.75rem);
+  border-bottom: 1px solid var(--vlegal-hairline-jade);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78125rem;
+  color: var(--vlegal-text-muted);
+}
+
+.crumbLink {
+  transition: color var(--vlegal-transition-fast);
+}
+
+.crumbLink:hover {
+  color: var(--vlegal-ivory);
+}
+
+.crumbSep {
+  opacity: 0.45;
+}
+
+.crumbCurrent {
+  color: var(--vlegal-ivory);
+  font-weight: 600;
+}
+
+.heroHeader {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.heroTitle {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(2.35rem, 4.5vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: var(--vlegal-ivory);
+}
+
+.heroTagline {
+  font-family: var(--font-playfair);
+  font-weight: 600;
+  font-size: clamp(1.18rem, 1.75vw, 1.48rem);
+  line-height: 1.35;
+  color: var(--vlegal-text-body);
+}
+
+.heroOverview {
+  font-family: var(--font-vlegal-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--vlegal-text-muted);
+  max-width: 60ch;
+}
+
+.heroActions {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}
+
+/* ==========================================================================
+   DETAIL PAGE: SCOPE LEDGER & ASIDE
+   ========================================================================== */
+
+.scopeBand {
+  background-color: var(--vlegal-black-forest);
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+}
+
+.scopeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(2.5rem, 5vw, 5.25rem);
+  align-items: start;
+}
+
+.scopeLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.blockHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+  line-height: 1.08;
+  color: var(--vlegal-ivory);
+}
+
+.capabilityList {
+  border-top: 1px solid var(--vlegal-hairline-jade);
+}
+
+.capabilityRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.9rem;
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--vlegal-hairline-jade);
+  align-items: baseline;
+}
+
+.capabilityNum {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--vlegal-soft-jade);
+  font-variant-numeric: tabular-nums;
+}
+
+.capabilityBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.capabilityTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--vlegal-ivory);
+}
+
+.capabilityDesc {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--vlegal-text-body);
+}
+
+.scopeAside {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.asideFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--vlegal-hairline-jade);
+  border-radius: var(--vlegal-radius-sharp);
+  background-color: #0B150E;
+}
+
+.asideImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.asideScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 16, 11, 0.78) 0%, transparent 48%);
+}
+
+.asideCaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 221, 0.85);
+}
+
+.siblingBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vlegal-hairline-jade);
+}
+
+.siblingList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vlegal-hairline);
+}
+
+.siblingLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.82rem;
+  border-bottom: 1px solid var(--vlegal-hairline);
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vlegal-text-muted);
+  transition: color var(--vlegal-transition-fast);
+}
+
+.siblingLink:hover,
+.siblingLinkCurrent {
+  color: var(--vlegal-ivory);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   WARM IVORY ALIGNMENT & WHO WE SERVE BAND
+   ========================================================================== */
+
+.ivoryBand {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    #F6F1E8 0%,
+    #EEE8DD 60%,
+    #E4DCD0 100%
+  );
+  color: var(--vlegal-black-forest);
+  padding-block: clamp(3.75rem, 6.5vw, 5.5rem);
+}
+
+.ivoryInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.ivoryHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.ivoryEyebrow {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #46533D;
+}
+
+.ivoryTitle {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.08;
+  color: var(--vlegal-black-forest);
+}
+
+.relatedBlock,
+.segmentsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.relatedGrid,
+.segmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem 2.75rem;
+}
+
+.whoGrid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.whoGrid .segmentItem {
+  display: grid;
+  grid-template-columns: 44px minmax(220px, 0.42fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem 2.25rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.relatedItem,
+.segmentItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.ivoryItemEyebrow {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #46533D;
+}
+
+.ivoryItemTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--vlegal-black-forest);
+}
+
+.ivoryItemCopy {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  line-height: 1.56;
+  color: #2E382C;
+}
+
+.ivoryLink {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--vlegal-black-forest);
+  border-bottom: 1px solid rgba(7, 16, 11, 0.35);
+  padding-bottom: 0.14rem;
+}
+
+.ivoryDisclaimer {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.75rem;
+  color: #4A5443;
+}
+
+/* ==========================================================================
+   ADJACENT PRACTICE PAGER
+   ========================================================================== */
+
+.pagerBand {
+  background-color: var(--vlegal-black-forest);
+  border-top: 1px solid var(--vlegal-hairline-jade);
+  padding-block: 2rem;
+}
+
+.pagerGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.pagerLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  color: var(--vlegal-text-body);
+  transition: color var(--vlegal-transition-fast);
+}
+
+.pagerLinkRight {
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--vlegal-hairline-jade);
+}
+
+.pagerLink:hover {
+  color: var(--vlegal-ivory);
+}
+
+.pagerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.pagerTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--vlegal-ivory);
+}
+
+/* ==========================================================================
+   INDEX VIEW (/expertise)
+   ========================================================================== */
+
+.directoryBand {
+  background-color: var(--vlegal-black-forest);
+  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+.directoryList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vlegal-hairline-jade);
+}
+
+.directoryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--vlegal-hairline-jade);
+  align-items: center;
+}
+
+.directoryThumbWrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--vlegal-hairline-jade);
+  border-radius: var(--vlegal-radius-sharp);
+  background-color: #0B150E;
+}
+
+.directoryThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.directoryContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.directoryTitle {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  line-height: 1.1;
+  color: var(--vlegal-ivory);
+}
+
+.directorySummary {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--vlegal-text-body);
+  max-width: 58ch;
+}
+
+.directoryLinks {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.75rem;
+}
+
+.directoryAnchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--vlegal-ivory);
+  border-bottom: 1px solid rgba(155, 163, 136, 0.42);
+  padding-bottom: 0.16rem;
+  transition: border-color var(--vlegal-transition-fast);
+}
+
+.directoryAnchor:hover {
+  border-bottom-color: var(--vlegal-ivory);
+}
+
+.whoWeServeIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.25rem 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.14);
+  align-items: end;
+}
+
+.ivoryLead {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #2E382C;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .heroBand {
+    padding-top: calc(var(--vlegal-nav-height-mobile) + 1.85rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .scopeGrid,
+  .directoryRow,
+  .whoWeServeIntro,
+  .pagerGrid,
+  .whoGrid .segmentItem {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .scopeAside {
+    position: static;
+  }
+
+  .pagerLinkRight {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: none;
+    border-top: 1px solid var(--vlegal-hairline-jade);
+  }
+}

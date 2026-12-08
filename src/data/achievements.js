@@ -72,44 +72,28 @@ export const personalHonours = [
   },
 ];
 
-// Restored strong numerical legal case outcomes & Dubai CID commendations hierarchy
-export const verifiedAchievements = [
-  {
-    id: 'diamond-dispute',
-    figure: 'AED 55M+',
-    featured: true,
-    title: 'Commercial Dispute Judgment',
-    description: 'High-value diamond and jewellery dispute before Dubai Courts',
-    sourceName: 'Khaleej Times & India Today',
-    sourceUrl:
-      'https://www.khaleejtimes.com/business/dubai-court-orders-firm-to-pay-over-dh55-million-in-diamond-gold-dispute',
-    requiresClientApproval: true,
-    approvalNote:
-      'Confirm exact advisory/counsel role wording for public homepage display (Khaleej Times cites legal commentary; India Today cites legal advisor for claimants).',
+// Hero right-column recognition (Falcons of Majlis + Dubai CID Commendations)
+export const heroRecognition = {
+  kicker: 'Featured Recognition',
+  featured: {
+    id: 'falcons-of-majlis',
+    logoSrc: '/branding/falcons-of-majlis/logo.png',
+    logoAlt: 'Falcons of Majlis emblem',
+    title: 'Youngest Falcon',
+    subtitle: 'Falcons of Majlis',
+    description: 'Featured investor & legal strategist on UAE’s startup funding show',
+    href: 'https://falconsofmajlis.com/',
   },
-  {
-    id: 'embezzlement-dismissal',
-    figure: 'AED 10.8M',
-    featured: false,
-    title: 'Embezzlement Claim Dismissed',
-    description: 'Civil and commercial defense',
-    sourceName: 'Khaleej Times (27 Aug 2026)',
-    sourceUrl:
-      'https://www.khaleejtimes.com/business-technology-review/vishal-tinani-honoured-under-patronage-of-sheikh-nahyan-bin-mubarak-al-nahyan-receives-second-dubai-cid-commendation',
-    requiresClientApproval: false,
-  },
-  {
+  commendation: {
     id: 'dubai-cid',
     figure: '2×',
-    featured: false,
     title: 'Dubai CID Commendations',
-    description: 'Pro bono prisoner legal aid',
+    description: 'Recognition for humanitarian & pro bono legal assistance',
     sourceName: 'Khaleej Times (27 Aug 2026)',
     sourceUrl:
       'https://www.khaleejtimes.com/business-technology-review/vishal-tinani-honoured-under-patronage-of-sheikh-nahyan-bin-mubarak-al-nahyan-receives-second-dubai-cid-commendation',
-    requiresClientApproval: false,
   },
-];
+};
 
 export const verifiedHonours = [
   {

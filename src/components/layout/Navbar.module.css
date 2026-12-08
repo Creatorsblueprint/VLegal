@@ -13,9 +13,20 @@
 }
 
 .headerScrolled {
-  background: rgba(7, 16, 11, 0.86);
+  background: rgba(7, 16, 11, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.headerPastHero .navConsultLink {
+  background-color: rgba(238, 232, 221, 0.12);
+  border-color: rgba(238, 232, 221, 0.45);
+}
+
+.headerPastHero .navConsultLink:hover {
+  background-color: var(--vlegal-ivory);
+  border-color: var(--vlegal-ivory);
+  color: var(--vlegal-black-forest);
 }
 
 .inner {
@@ -97,11 +108,13 @@
   transition: transform var(--vlegal-transition-fast);
 }
 
-.navLink:hover {
+.navLink:hover,
+.navLinkActive {
   color: var(--vlegal-ivory);
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLinkActive::after {
   transform: scaleX(1);
 }
 

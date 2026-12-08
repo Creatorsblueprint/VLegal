@@ -172,7 +172,7 @@ async function main() {
     await mobileCtx.close();
 
     // 4. Render 5-Page Proposal PNGs & PDF
-    console.log('4. Generating 5-page Daydream proposal PNGs and PDF...');
+    console.log('4. Generating 4-page Daydream proposal PNGs and PDF...');
     const propCtx = await browser.newContext({
       viewport: { width: 1600, height: 900 },
       deviceScaleFactor: 2,
@@ -199,16 +199,24 @@ async function main() {
 
     const slideFilenames = [
       'VLegal_Proposal_Page_01_Cover.png',
-      'VLegal_Proposal_Page_02_Transformation.png',
-      'VLegal_Proposal_Page_03_New_VLegal.png',
-      'VLegal_Proposal_Page_04_Visual_Identity.png',
-      'VLegal_Proposal_Page_05_Devices.png',
+      'VLegal_Proposal_Page_02_The_Vision.png',
+      'VLegal_Proposal_Page_03_The_Website_Experience.png',
+      'VLegal_Proposal_Page_04_Investment.png',
     ];
+
+    for (const existing of await fs.readdir(proposalOutDir)) {
+      if (existing.endsWith('.png') || existing.endsWith('.pdf')) {
+        await fs.unlink(path.join(proposalOutDir, existing));
+      }
+    }
 
     const slides = propPage.locator('.proposal-slide');
     const slideCount = await slides.count();
+    if (slideCount !== 4) {
+      throw new Error(`Expected exactly 4 proposal slides, found ${slideCount}`);
+    }
     for (let i = 0; i < slideCount; i++) {
-      const targetName = slideFilenames[i] || `VLegal_Proposal_Page_0${i + 1}.png`;
+      const targetName = slideFilenames[i];
       await slides.nth(i).screenshot({
         path: path.join(proposalOutDir, targetName),
       });
@@ -219,7 +227,7 @@ async function main() {
 
     const pdfPath = path.join(
       proposalOutDir,
-      'Daydream_x_Vishal_VLegal_Website_Redesign_Proposal.pdf'
+      'Daydream_x_VLegal_Website_Redesign_Proposal.pdf'
     );
     await propPage.pdf({
       path: pdfPath,

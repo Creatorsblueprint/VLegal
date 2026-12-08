@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { navItems, consultationCta } from '../../data/navigation';
+import { navigate } from '../../utils/router';
 import MobileMenu from './MobileMenu';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState('');
 
   useEffect(() => {
     const onResize = () => {
@@ -15,7 +18,9 @@ export default function Navbar() {
       }
     };
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      setPastHero(y > Math.max(420, window.innerHeight * 0.7));
     };
     onScroll();
     window.addEventListener('resize', onResize);
@@ -26,14 +31,45 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return undefined;
+    const sectionIds = ['recognition', 'impact', 'expertise', 'consultation'];
+    const targets = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (targets.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSectionId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-28% 0px -48% 0px', threshold: [0.1, 0.35] }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const handleAnchorClick = (e, href) => {
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      const target = document.getElementById(href.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+    if (href.startsWith('#') || href.startsWith('/')) {
+      navigate(href, e);
     }
+  };
+
+  const isNavItemActive = (item) => {
+    if (item.id === 'highlights' && activeSectionId === 'recognition') return true;
+    if (item.id === 'about' && activeSectionId === 'impact') return true;
+    if (item.id === 'expertise' && activeSectionId === 'expertise') return true;
+    if (item.id === 'expertise' && typeof window !== 'undefined' && window.location.pathname.startsWith('/expertise')) {
+      return true;
+    }
+    return false;
   };
 
   const leftItems = navItems.slice(0, 2);
@@ -41,13 +77,18 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`} id="top">
+      <header
+        className={`${styles.header} ${scrolled ? styles.headerScrolled : ''} ${
+          pastHero ? styles.headerPastHero : ''
+        }`}
+        id="top"
+      >
         <div className={`vlegal-container ${styles.inner}`}>
           {/* Left Architectural Overlay Cluster: Authentic Gold Logo + Primary Links */}
           <div className={styles.leftCluster}>
             <a
-              href="#top"
-              onClick={(e) => handleAnchorClick(e, '#top')}
+              href="/"
+              onClick={(e) => handleAnchorClick(e, '/')}
               className={styles.brandLink}
               aria-label="VLegal by Vishal Tinani, Home"
             >
@@ -69,7 +110,7 @@ export default function Navbar() {
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noopener noreferrer' : undefined}
                       onClick={(e) => handleAnchorClick(e, item.href)}
-                      className={styles.navLink}
+                      className={`${styles.navLink} ${isNavItemActive(item) ? styles.navLinkActive : ''}`}
                     >
                       {item.label}
                     </a>
@@ -93,7 +134,7 @@ export default function Navbar() {
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noopener noreferrer' : undefined}
                       onClick={(e) => handleAnchorClick(e, item.href)}
-                      className={styles.navLink}
+                      className={`${styles.navLink} ${isNavItemActive(item) ? styles.navLinkActive : ''}`}
                     >
                       {item.label}
                     </a>
@@ -106,6 +147,7 @@ export default function Navbar() {
               href={consultationCta.href}
               target={consultationCta.external ? '_blank' : undefined}
               rel={consultationCta.external ? 'noopener noreferrer' : undefined}
+              onClick={(e) => handleAnchorClick(e, consultationCta.href)}
               className={styles.navConsultLink}
             >
               <span>{consultationCta.label}</span>

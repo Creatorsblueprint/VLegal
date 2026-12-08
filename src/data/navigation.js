@@ -4,39 +4,33 @@ export const navItems = [
   {
     id: 'expertise',
     label: 'Our Expertise',
-    href: 'https://www.vlegal.ae/who-we-serve/',
-    external: true,
+    href: '#expertise',
+    external: false,
   },
   {
     id: 'about',
     label: 'About VLegal',
-    href: 'https://www.vlegal.ae/about-us/',
-    external: true,
-  },
-  {
-    id: 'highlights',
-    label: 'Case Outcomes',
-    href: '#achievements',
+    href: '#impact',
     external: false,
   },
   {
-    id: 'insights',
-    label: 'Insights',
-    href: 'https://www.vlegal.ae/news/',
-    external: true,
+    id: 'highlights',
+    label: 'Recognition',
+    href: '#recognition',
+    external: false,
   },
 ];
 
 export const discoverVlegalCta = {
   label: 'Discover VLegal',
-  href: 'https://www.vlegal.ae/about-us/',
-  external: true,
+  href: '#impact',
+  external: false,
 };
 
 export const consultationCta = {
   label: 'Book a Consultation',
-  href: 'https://www.vlegal.ae/contact-us/',
-  external: true,
+  href: '#consultation',
+  external: false,
 };
 
 export const expertiseCta = {

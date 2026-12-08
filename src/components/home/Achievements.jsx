@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { verifiedAchievements } from '../../data/achievements';
+import { heroRecognition } from '../../data/achievements';
 import styles from './Achievements.module.css';
 
 function renderFigure(figure) {
@@ -20,18 +20,17 @@ export default function Achievements() {
     typeof document !== 'undefined' && document.body?.classList.contains('is-export');
   const animate = !prefersReducedMotion && !isExport;
 
-  const featuredItem = verifiedAchievements.find((a) => a.featured) || verifiedAchievements[0];
-  const secondaryItems = verifiedAchievements.filter((a) => a.id !== featuredItem.id);
+  const { kicker, featured, commendation } = heroRecognition;
 
   return (
-    <div id="achievements" className={styles.ledgerSection} aria-label="Selected Case Outcomes">
+    <div id="achievements" className={styles.ledgerSection} aria-label="Featured Recognition">
       <div className={styles.ledgerHeader}>
-        <span className={styles.ledgerKicker}>Selected Case Outcomes</span>
+        <span className={styles.ledgerKicker}>{kicker}</span>
       </div>
 
-      {/* Primary Featured Outcome: AED 55M+ */}
+      {/* Primary Featured Recognition: Falcons of Majlis */}
       <motion.article
-        className={styles.featuredOutcome}
+        className={styles.featuredRecognition}
         {...(animate
           ? {
               initial: { opacity: 0, y: 12 },
@@ -40,38 +39,42 @@ export default function Achievements() {
             }
           : {})}
       >
-        <div className={styles.featuredFigureRow}>
-          <span className={styles.featuredFigure}>{renderFigure(featuredItem.figure)}</span>
+        <div className={styles.falconLockup}>
+          <div className={styles.falconLogoWrap}>
+            <img
+              src={featured.logoSrc}
+              alt={featured.logoAlt}
+              className={styles.falconLogo}
+              decoding="async"
+            />
+          </div>
+          <div className={styles.falconCopy}>
+            <span className={styles.falconSubtitle}>{featured.subtitle}</span>
+            <h2 className={styles.falconTitle}>{featured.title}</h2>
+          </div>
         </div>
-        <h2 className={styles.featuredTitle}>{featuredItem.title}</h2>
-        <p className={styles.featuredDesc}>{featuredItem.description}</p>
+        <p className={styles.featuredDesc}>{featured.description}</p>
       </motion.article>
 
       <div className={styles.sectionRule} aria-hidden="true" />
 
-      {/* Secondary Supporting Outcomes: AED 10.8M & 2x */}
-      <div className={styles.secondaryRow}>
-        {secondaryItems.map((item, idx) => (
-          <motion.article
-            key={item.id}
-            className={styles.secondaryItem}
-            {...(animate
-              ? {
-                  initial: { opacity: 0, y: 10 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: {
-                    duration: 0.52,
-                    delay: 0.32 + idx * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  },
-                }
-              : {})}
-          >
-            <div className={styles.secondaryFigure}>{renderFigure(item.figure)}</div>
-            <h3 className={styles.secondaryTitle}>{item.title}</h3>
-          </motion.article>
-        ))}
-      </div>
+      {/* Supporting Recognition: 2x Dubai CID Commendations */}
+      <motion.article
+        className={styles.commendationRow}
+        {...(animate
+          ? {
+              initial: { opacity: 0, y: 10 },
+              animate: { opacity: 1, y: 0 },
+              transition: { duration: 0.52, delay: 0.32, ease: [0.22, 1, 0.36, 1] },
+            }
+          : {})}
+      >
+        <div className={styles.commendationFigure}>{renderFigure(commendation.figure)}</div>
+        <div className={styles.commendationCopy}>
+          <h3 className={styles.commendationTitle}>{commendation.title}</h3>
+          <p className={styles.commendationDesc}>{commendation.description}</p>
+        </div>
+      </motion.article>
     </div>
   );
 }

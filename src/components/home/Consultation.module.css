@@ -1,0 +1,189 @@
+.consultationSection {
+  position: relative;
+  z-index: 5;
+  scroll-margin-top: 84px;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 68% 76% at 50% 42%,
+    #1B2B1E 0%,
+    #0E1A11 56%,
+    #07100B 100%
+  );
+  border-top: 1px solid var(--vlegal-hairline-jade);
+  padding-block: clamp(4.75rem, 9vw, 7.75rem) clamp(3.75rem, 7vw, 5.75rem);
+  transition: border-top-color 700ms var(--vlegal-ease);
+}
+
+.consultationSection.isHighlighted {
+  border-top-color: rgba(238, 232, 221, 0.45);
+}
+
+.ambientLight {
+  position: absolute;
+  inset: -12% 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 54% 58% at 50% 44%,
+    rgba(55, 65, 45, 0.28) 0%,
+    rgba(22, 36, 24, 0.14) 48%,
+    transparent 80%
+  );
+}
+
+.consultationInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.centerStage {
+  max-width: 700px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.eyebrow {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.heading {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--vlegal-ivory);
+}
+
+.supporting {
+  font-family: var(--font-vlegal-sans);
+  font-size: clamp(0.96875rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--vlegal-text-body);
+  max-width: 38ch;
+}
+
+.ctaWrap {
+  position: relative;
+  margin-top: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaIllumination {
+  position: absolute;
+  inset: -14px -26px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 65% 70% at 50% 50%,
+    rgba(155, 163, 136, 0.16) 0%,
+    rgba(155, 163, 136, 0.05) 55%,
+    transparent 82%
+  );
+  z-index: 0;
+}
+
+.ctaWrap > a,
+.ctaWrap > button {
+  position: relative;
+  z-index: 1;
+}
+
+/* Understated Verified Contact Strip */
+.directBar {
+  width: 100%;
+  max-width: 920px;
+  padding-top: clamp(1.75rem, 3vw, 2.35rem);
+  border-top: 1px solid var(--vlegal-hairline-jade);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  color: var(--vlegal-text-body);
+  transition:
+    color var(--vlegal-transition-fast),
+    transform var(--vlegal-transition-fast);
+}
+
+a.contactItem:hover {
+  color: var(--vlegal-ivory);
+  transform: translateY(-1px);
+}
+
+.contactIcon {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vlegal-hairline-jade);
+  border-radius: var(--vlegal-radius-sharp);
+  color: var(--vlegal-soft-jade);
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  transition:
+    border-color var(--vlegal-transition-fast),
+    color var(--vlegal-transition-fast),
+    background-color var(--vlegal-transition-fast);
+}
+
+a.contactItem:hover .contactIcon {
+  border-color: var(--vlegal-soft-jade);
+  color: var(--vlegal-ivory);
+  background-color: rgba(155, 163, 136, 0.1);
+}
+
+.contactLabel {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+  margin-bottom: 0.16rem;
+}
+
+.contactValue {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.90625rem;
+  font-weight: 500;
+  color: var(--vlegal-ivory);
+}
+
+@media (max-width: 960px) {
+  .consultationSection {
+    padding-block: 4rem 3.5rem;
+  }
+
+  .directBar {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .contactItem:not(:first-child) {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--vlegal-hairline);
+  }
+}

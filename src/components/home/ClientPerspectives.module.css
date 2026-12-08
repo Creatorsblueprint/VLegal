@@ -1,0 +1,348 @@
+/* Warm Ivory Editorial Break: Compact Testimonial Stage */
+.perspectivesSection {
+  position: relative;
+  z-index: 5;
+  scroll-margin-top: 84px;
+  width: 100%;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    #F6F1E8 0%,
+    #EEE8DD 60%,
+    #E4DCD0 100%
+  );
+  color: var(--vlegal-black-forest);
+  padding-block: clamp(3.25rem, 5.5vw, 4.75rem);
+}
+
+.perspectivesInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #46533D;
+  margin-bottom: 0.42rem;
+}
+
+.heading {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--vlegal-black-forest);
+}
+
+.desktopPager,
+.pagerGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pagerBtn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(7, 16, 11, 0.24);
+  border-radius: var(--vlegal-radius-sharp);
+  color: var(--vlegal-black-forest);
+  background-color: transparent;
+  transition:
+    background-color var(--vlegal-transition-fast),
+    border-color var(--vlegal-transition-fast),
+    transform var(--vlegal-dur-micro) var(--vlegal-ease);
+}
+
+.pagerBtn:hover {
+  background-color: rgba(7, 16, 11, 0.06);
+  border-color: var(--vlegal-black-forest);
+}
+
+.pagerBtn:active {
+  transform: scale(0.94);
+}
+
+.pagerCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #37412D;
+  min-width: 52px;
+  text-align: center;
+}
+
+.countViewport {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 1.35em;
+  overflow: hidden;
+}
+
+.countDigit {
+  display: inline-block;
+}
+
+.stageGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: end;
+}
+
+.quoteColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  align-self: center;
+}
+
+.quoteBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-width: 62ch;
+}
+
+.quoteText {
+  font-family: var(--font-playfair);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.9vw, 1.72rem);
+  line-height: 1.46;
+  letter-spacing: -0.01em;
+  color: var(--vlegal-black-forest);
+}
+
+.attributionRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-style: normal;
+}
+
+.attributionRule {
+  width: 32px;
+  height: 1px;
+  background-color: rgba(7, 16, 11, 0.35);
+  flex-shrink: 0;
+}
+
+.attributionText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+}
+
+.authorName {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--vlegal-black-forest);
+}
+
+.authorMeta {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.8125rem;
+  color: #4A5443;
+}
+
+.mobileControls {
+  display: none;
+}
+
+.ctaRow {
+  padding-top: 0.25rem;
+}
+
+.darkCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.82rem 1.7rem;
+  border-radius: var(--vlegal-radius-sharp);
+  background-color: var(--vlegal-black-forest);
+  color: var(--vlegal-ivory);
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition:
+    background-color var(--vlegal-transition-fast),
+    transform var(--vlegal-transition-fast);
+}
+
+.darkCta svg {
+  transition: transform var(--vlegal-transition-fast);
+}
+
+.darkCta:hover {
+  background-color: #162418;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(7, 16, 11, 0.16);
+}
+
+.darkCta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.darkCta:hover svg {
+  transform: translateX(4px);
+}
+
+/* Frameless Hero-style Portrait Stage Directly on Warm Ivory Canvas */
+.mediaColumn {
+  display: block;
+}
+
+.portraitStage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 34vw, 440px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+.portraitStage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 10% 4%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 62% at 50% 48%,
+    rgba(255, 252, 245, 0.72) 0%,
+    rgba(228, 220, 208, 0.28) 54%,
+    transparent 82%
+  );
+  z-index: 0;
+}
+
+.portraitImg {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: contrast(1.02) saturate(0.98);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.58) 87%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.58) 87%,
+    transparent 99%
+  );
+}
+
+/* Fallback frame only if non-cutout architectural study is shown */
+.mediaFrame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(7, 16, 11, 0.16);
+  border-radius: var(--vlegal-radius-sharp);
+  background-color: #162418;
+}
+
+.mediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .perspectivesSection {
+    padding-block: 2.85rem;
+  }
+
+  .perspectivesInner {
+    gap: 1.5rem;
+  }
+
+  .headerRow {
+    padding-bottom: 1rem;
+  }
+
+  .desktopPager {
+    display: none;
+  }
+
+  .stageGrid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .mediaColumn {
+    display: block;
+    order: -1;
+  }
+
+  .portraitStage {
+    height: 220px;
+  }
+
+  .mediaFrame {
+    display: none;
+  }
+
+  .quoteColumn {
+    gap: 1.25rem;
+  }
+
+  .quoteText {
+    font-size: clamp(1.2rem, 5vw, 1.45rem);
+    line-height: 1.44;
+  }
+
+  .mobileControls {
+    display: flex;
+    align-items: center;
+    padding-top: 0.25rem;
+  }
+
+  .pagerBtn {
+    width: 44px;
+    height: 44px;
+  }
+}

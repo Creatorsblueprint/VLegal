@@ -46,6 +46,13 @@
 
   /* Motion */
   --vlegal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vlegal-ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+  --vlegal-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --vlegal-dur-micro: 180ms;
+  --vlegal-dur-fast: 260ms;
+  --vlegal-dur-med: 460ms;
+  --vlegal-dur-editorial: 720ms;
+  --vlegal-dur-sweep: 1850ms;
   --vlegal-transition-fast: 240ms var(--vlegal-ease);
   --vlegal-transition-med: 460ms var(--vlegal-ease);
 

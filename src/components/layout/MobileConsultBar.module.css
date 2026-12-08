@@ -1,0 +1,78 @@
+.barWrap {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .barWrap {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 44;
+    padding: 0.65rem var(--vlegal-gutter) max(0.75rem, env(safe-area-inset-bottom));
+    background: rgba(7, 16, 11, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--vlegal-hairline-jade);
+    box-shadow: 0 -12px 28px rgba(4, 10, 7, 0.42);
+  }
+
+  .barInner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .phoneBtn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--vlegal-hairline-jade);
+    border-radius: var(--vlegal-radius-sharp);
+    color: var(--vlegal-ivory);
+    background-color: rgba(22, 36, 24, 0.55);
+    transition:
+      background-color var(--vlegal-transition-fast),
+      border-color var(--vlegal-transition-fast);
+  }
+
+  .phoneBtn:active {
+    transform: scale(0.96);
+  }
+
+  .consultBtn {
+    flex: 1;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--vlegal-ivory);
+    color: var(--vlegal-black-forest);
+    border: 1px solid var(--vlegal-ivory);
+    border-radius: var(--vlegal-radius-sharp);
+    font-family: var(--font-vlegal-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    transition:
+      background-color var(--vlegal-transition-fast),
+      transform var(--vlegal-dur-micro) var(--vlegal-ease);
+  }
+
+  .consultBtn:active {
+    transform: scale(0.985);
+  }
+
+  .btnArrow {
+    transition: transform var(--vlegal-transition-fast);
+  }
+}
+
+body.is-export .barWrap {
+  display: none !important;
+}

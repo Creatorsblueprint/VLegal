@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X, ArrowRight, Phone, Mail } from 'lucide-react';
 import { navItems, consultationCta, directContact } from '../../data/navigation';
+import { navigate } from '../../utils/router';
 import Button from '../ui/Button';
 import styles from './MobileMenu.module.css';
 
@@ -30,13 +31,10 @@ export default function MobileMenu({ isOpen, onClose }) {
   }, [isOpen, onClose]);
 
   const handleLinkClick = (e, href) => {
-    if (href.startsWith('#')) {
-      e.preventDefault();
+    if (href.startsWith('#') || href.startsWith('/')) {
       onClose();
-      setTimeout(() => {
-        const target = document.getElementById(href.slice(1));
-        target?.scrollIntoView({ behavior: 'smooth' });
-      }, 180);
+      setTimeout(() => navigate(href), 140);
+      e.preventDefault();
     } else {
       onClose();
     }
@@ -100,7 +98,7 @@ export default function MobileMenu({ isOpen, onClose }) {
               external={consultationCta.external}
               className={styles.fullCta}
               icon={<ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />}
-              onClick={onClose}
+              onClick={(e) => handleLinkClick(e, consultationCta.href)}
             >
               {consultationCta.label}
             </Button>

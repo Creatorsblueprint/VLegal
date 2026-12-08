@@ -1,38 +1,39 @@
 import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { heroContent, personalHonoursSection, personalHonours } from '../../data/achievements';
 import { discoverVlegalCta, consultationCta } from '../../data/navigation';
+import { EASE_EDITORIAL, useMotionCapability } from '../../utils/motion';
+import { navigate } from '../../utils/router';
 import Button from '../ui/Button';
 import Achievements from './Achievements';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
-  const isExport =
-    typeof document !== 'undefined' && document.body?.classList.contains('is-export');
-  const animate = !prefersReducedMotion && !isExport;
+  const { shouldAnimate, isMobile } = useMotionCapability();
+  const animate = shouldAnimate;
+  const parallaxActive = shouldAnimate && !isMobile;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
 
-  // Layered multi-plane scroll depth across backdrop, monumental typography & portrait
+  // Layered multi-plane scroll depth across backdrop, monumental typography & portrait (desktop only)
   const archY = useTransform(scrollYProgress, [0, 1], ['0px', '-18px']);
   const lightOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.4]);
-  const monumentFirstY = useTransform(scrollYProgress, [0, 1], ['0px', '34px']);
-  const monumentLastY = useTransform(scrollYProgress, [0, 1], ['0px', '22px']);
+  const monumentFirstY = useTransform(scrollYProgress, [0, 1], ['0px', '30px']);
+  const monumentLastY = useTransform(scrollYProgress, [0, 1], ['0px', '20px']);
   const monumentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.35]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], ['0px', '14px']);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0px', '12px']);
 
   const fadeUp = (delay = 0) =>
     animate
       ? {
           initial: { opacity: 0, y: 14 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.68, delay, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.68, delay, ease: EASE_EDITORIAL },
         }
       : {};
 
@@ -46,12 +47,12 @@ export default function Hero() {
       <motion.div
         className={styles.atmosphereLayer}
         aria-hidden="true"
-        style={animate ? { y: archY, opacity: lightOpacity } : undefined}
+        style={parallaxActive ? { y: archY, opacity: lightOpacity } : undefined}
         {...(animate
           ? {
               initial: { opacity: 0, scale: 1.035 },
               animate: { opacity: 1, scale: 1 },
-              transition: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
+              transition: { duration: 1.15, ease: EASE_EDITORIAL },
             }
           : {})}
       >
@@ -65,16 +66,16 @@ export default function Hero() {
         <motion.h1
           id="vlegal-hero-heading"
           className={styles.monumentH1}
-          style={animate ? { opacity: monumentOpacity } : undefined}
+          style={parallaxActive ? { opacity: monumentOpacity } : undefined}
         >
           <motion.span
             className={styles.monumentFirst}
-            style={animate ? { y: monumentFirstY } : undefined}
+            style={parallaxActive ? { y: monumentFirstY } : undefined}
             {...(animate
               ? {
-                  initial: { opacity: 0, x: -24 },
+                  initial: { opacity: 0, x: isMobile ? -12 : -22 },
                   animate: { opacity: 1, x: 0 },
-                  transition: { duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+                  transition: { duration: 0.82, delay: 0.08, ease: EASE_EDITORIAL },
                 }
               : {})}
           >
@@ -82,12 +83,12 @@ export default function Hero() {
           </motion.span>
           <motion.span
             className={styles.monumentLast}
-            style={animate ? { y: monumentLastY } : undefined}
+            style={parallaxActive ? { y: monumentLastY } : undefined}
             {...(animate
               ? {
-                  initial: { opacity: 0, x: 24 },
+                  initial: { opacity: 0, x: isMobile ? 12 : 22 },
                   animate: { opacity: 1, x: 0 },
-                  transition: { duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] },
+                  transition: { duration: 0.82, delay: 0.16, ease: EASE_EDITORIAL },
                 }
               : {})}
           >
@@ -104,12 +105,12 @@ export default function Hero() {
       {/* Independent Full-Bleed Portrait Layer in Front of Architectural Monument Typography */}
       <motion.div
         className={styles.portraitLayer}
-        style={animate ? { y: portraitY } : undefined}
+        style={parallaxActive ? { y: portraitY } : undefined}
         {...(animate
           ? {
               initial: { opacity: 0, scale: 1.02 },
               animate: { opacity: 1, scale: 1 },
-              transition: { duration: 0.88, delay: 0.04, ease: [0.22, 1, 0.36, 1] },
+              transition: { duration: 0.88, delay: 0.04, ease: EASE_EDITORIAL },
             }
           : {})}
       >
@@ -145,6 +146,11 @@ export default function Hero() {
               variant="primary"
               href={discoverVlegalCta.href}
               external={discoverVlegalCta.external}
+              onClick={
+                !discoverVlegalCta.external
+                  ? (e) => navigate(discoverVlegalCta.href, e)
+                  : undefined
+              }
               className={styles.primaryCta}
               icon={<ArrowRight size={15} strokeWidth={1.85} aria-hidden="true" />}
             >
@@ -155,6 +161,11 @@ export default function Hero() {
               variant="editorialLink"
               href={consultationCta.href}
               external={consultationCta.external}
+              onClick={
+                !consultationCta.external
+                  ? (e) => navigate(consultationCta.href, e)
+                  : undefined
+              }
               className={styles.secondaryCta}
             >
               {consultationCta.label}
@@ -170,8 +181,22 @@ export default function Hero() {
         >
           <span className={styles.honoursKicker}>{personalHonoursSection.kicker}</span>
           <ul className={styles.honoursList}>
-            {personalHonours.map((honour) => (
-              <li key={honour.id} className={styles.honourItem}>
+            {personalHonours.map((honour, idx) => (
+              <motion.li
+                key={honour.id}
+                className={styles.honourItem}
+                {...(animate
+                  ? {
+                      initial: { opacity: 0, y: 10 },
+                      animate: { opacity: 1, y: 0 },
+                      transition: {
+                        duration: 0.56,
+                        delay: 0.24 + idx * 0.075,
+                        ease: EASE_EDITORIAL,
+                      },
+                    }
+                  : {})}
+              >
                 <div className={styles.honourMain}>
                   <span className={styles.honourTitle}>{honour.title}</span>
                   <span className={styles.honourAttr}>{honour.attribution}</span>
@@ -183,7 +208,7 @@ export default function Hero() {
                     · {honour.attribution}
                   </span>
                 </span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </motion.aside>
