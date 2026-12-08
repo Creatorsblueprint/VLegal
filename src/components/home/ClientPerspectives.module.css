@@ -2,7 +2,7 @@
 .perspectivesSection {
   position: relative;
   z-index: 5;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 132px;
   width: 100%;
   background: radial-gradient(
     ellipse 85% 75% at 50% 35%,
@@ -206,16 +206,14 @@
 
 .darkCta:hover {
   background-color: #162418;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(7, 16, 11, 0.16);
 }
 
 .darkCta:active {
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.988);
 }
 
 .darkCta:hover svg {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 /* Frameless Hero-style Portrait Stage Directly on Warm Ivory Canvas */
@@ -293,6 +291,7 @@
 
 @media (max-width: 960px) {
   .perspectivesSection {
+    scroll-margin-top: 72px;
     padding-block: 2.85rem;
   }
 
@@ -302,6 +301,8 @@
 
   .headerRow {
     padding-bottom: 1rem;
+    justify-content: center;
+    text-align: center;
   }
 
   .desktopPager {
@@ -327,7 +328,13 @@
   }
 
   .quoteColumn {
+    align-items: center;
+    text-align: center;
     gap: 1.25rem;
+  }
+
+  .quoteBlock {
+    align-items: center;
   }
 
   .quoteText {
@@ -335,10 +342,29 @@
     line-height: 1.44;
   }
 
+  .attributionRow {
+    justify-content: center;
+  }
+
+  .attributionRule {
+    display: none;
+  }
+
+  .attributionText {
+    justify-content: center;
+  }
+
   .mobileControls {
     display: flex;
     align-items: center;
+    justify-content: center;
     padding-top: 0.25rem;
+  }
+
+  .ctaRow {
+    display: flex;
+    justify-content: center;
+    width: 100%;
   }
 
   .pagerBtn {

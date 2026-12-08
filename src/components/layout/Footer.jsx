@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { verifiedContact, footerNavigation, legalNotices } from '../../data/contact';
 import { navigate } from '../../utils/router';
+import { trackEmailCtaClick, trackPhoneClick } from '../../utils/analytics';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -69,17 +70,29 @@ export default function Footer() {
               <span className={styles.colTitle}>Contact &amp; Connect</span>
               <ul className={styles.linkList}>
                 <li>
-                  <a href={verifiedContact.phoneHref} className={styles.footerLink}>
+                  <a
+                    href={verifiedContact.phoneHref}
+                    className={styles.footerLink}
+                    onClick={() => trackPhoneClick('footer')}
+                  >
                     {verifiedContact.phoneDisplay}
                   </a>
                 </li>
                 <li>
-                  <a href={verifiedContact.primaryEmailHref} className={styles.footerLink}>
+                  <a
+                    href={verifiedContact.primaryEmailHref}
+                    className={styles.footerLink}
+                    onClick={() => trackEmailCtaClick('Footer Primary Email', 'footer')}
+                  >
                     {verifiedContact.primaryEmail}
                   </a>
                 </li>
                 <li>
-                  <a href={verifiedContact.secondaryEmailHref} className={styles.footerLink}>
+                  <a
+                    href={verifiedContact.secondaryEmailHref}
+                    className={styles.footerLink}
+                    onClick={() => trackEmailCtaClick('Footer Secondary Email', 'footer')}
+                  >
                     {verifiedContact.secondaryEmail}
                   </a>
                 </li>
@@ -108,6 +121,27 @@ export default function Footer() {
           <p className={styles.copyright}>{legalNotices.copyright}</p>
 
           <div className={styles.legalActions}>
+            <a
+              href="/about-vlegal/vishal-tinani"
+              onClick={(e) => navigate('/about-vlegal/vishal-tinani', e)}
+              className={styles.legalAnchor}
+            >
+              Vishal Tinani Profile
+            </a>
+            <a
+              href="/impact"
+              onClick={(e) => navigate('/impact', e)}
+              className={styles.legalAnchor}
+            >
+              Our Impact
+            </a>
+            <a
+              href="/expertise"
+              onClick={(e) => navigate('/expertise', e)}
+              className={styles.legalAnchor}
+            >
+              Practice Directory
+            </a>
             {footerNavigation.legalLinks.map((link) => (
               <a
                 key={link.id}

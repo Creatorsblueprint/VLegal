@@ -15,9 +15,10 @@
 /* Textured Heritage-Olive Monolithic UAE Architectural Backdrop */
 .atmosphereLayer {
   position: absolute;
-  inset: -4% 0;
+  inset: -6% 0;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
 }
 
 .studioBackdrop {
@@ -28,6 +29,22 @@
   background-position: 50% 34%;
   background-size: cover;
   background-repeat: no-repeat;
+}
+
+/* Layer 02: Controlled Directional Studio Illumination & Exit Shadow Curtain */
+.lightingLayer {
+  position: absolute;
+  inset: -4% 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(55, 65, 45, 0.28) 0%,
+    rgba(110, 116, 86, 0.1) 28%,
+    rgba(22, 36, 24, 0.14) 56%,
+    transparent 82%
+  );
+  will-change: transform, opacity;
 }
 
 .peripheralVignette {
@@ -52,7 +69,7 @@
     );
 }
 
-/* Monumental Asymmetric Staggered H1 Layer in normal flow behind portrait (cannot overlap foreground stage) */
+/* Monumental Asymmetric Staggered H1 Layer in normal flow behind portrait */
 .monumentWrap {
   position: relative;
   width: 100%;
@@ -73,6 +90,18 @@
   color: rgba(238, 232, 221, 0.9);
   text-shadow: 0 12px 44px rgba(7, 16, 11, 0.76);
   user-select: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.monumentLineClip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.monumentLineInner {
+  display: inline-block;
 }
 
 .monumentFirst {
@@ -84,7 +113,7 @@
 .monumentLast {
   align-self: flex-end;
   margin-right: 0;
-  margin-top: 0.08em;
+  margin-top: 0.04em;
   color: rgba(238, 232, 221, 0.84);
   white-space: nowrap;
 }
@@ -157,6 +186,20 @@
     rgba(7, 16, 11, 0.34) 76%,
     transparent 100%
   );
+}
+
+.exitShadowVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 16, 11, 0.2) 0%,
+    rgba(7, 16, 11, 0.65) 56%,
+    var(--vlegal-black-forest) 100%
+  );
+  will-change: opacity;
 }
 
 /* Foreground Editorial Stage */

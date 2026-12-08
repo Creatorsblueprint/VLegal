@@ -1,3 +1,5 @@
+import { getServiceEnquiryMailto } from '../utils/contactEmail';
+
 export const expertiseSection = {
   eyebrow: 'OUR EXPERTISE',
   heading: 'Protecting what matters.',
@@ -10,7 +12,7 @@ export const expertiseSection = {
   },
   secondaryCta: {
     label: 'Find the Right Legal Support',
-    href: '#consultation',
+    href: getServiceEnquiryMailto('Corporate & Commercial'),
     external: false,
   },
 };
@@ -21,7 +23,7 @@ export const practiceCategories = [
     number: '01',
     title: 'Corporate & Commercial',
     summary:
-      'Mainland, free zone, and offshore structuring, shareholder agreements, corporate governance, and end-to-end M&A counsel.',
+      'Mainland, free zone, and offshore structuring, shareholder agreements, corporate governance, bespoke executive advisory, and M&A counsel.',
     imageSrc: '/images/editorial/impact-commercial.webp',
     imageAlt: 'Dubai commercial district towers graded in deep heritage-olive twilight',
     illustrative: true,
@@ -40,6 +42,11 @@ export const practiceCategories = [
         slug: 'mergers-acquisitions',
         label: 'Mergers & Acquisitions',
         href: '/expertise/mergers-acquisitions',
+      },
+      {
+        slug: 'signature-legal-offerings',
+        label: 'Signature Legal Offerings',
+        href: '/expertise/signature-legal-offerings',
       },
     ],
   },
@@ -64,14 +71,14 @@ export const practiceCategories = [
         href: '/expertise/dispute-resolution',
       },
       {
-        slug: 'white-collar-crime-risk-management',
+        slug: 'white-collar-crime',
         label: 'White Collar Crime Risk Management',
-        href: '/expertise/white-collar-crime-risk-management',
+        href: '/expertise/white-collar-crime',
       },
       {
-        slug: 'blue-collar-crime-compliance',
+        slug: 'blue-collar-crime',
         label: 'Blue Collar Crime Compliance',
-        href: '/expertise/blue-collar-crime-compliance',
+        href: '/expertise/blue-collar-crime',
       },
     ],
   },
@@ -91,9 +98,9 @@ export const practiceCategories = [
     ],
     subServices: [
       {
-        slug: 'real-estate-construction-law',
+        slug: 'real-estate-construction',
         label: 'Real Estate & Construction Law',
-        href: '/expertise/real-estate-construction-law',
+        href: '/expertise/real-estate-construction',
       },
     ],
   },
@@ -113,14 +120,14 @@ export const practiceCategories = [
     ],
     subServices: [
       {
-        slug: 'aviation-law-compliance',
+        slug: 'aviation-law',
         label: 'Aviation Law & Compliance',
-        href: '/expertise/aviation-law-compliance',
+        href: '/expertise/aviation-law',
       },
       {
-        slug: 'insurance-product-liability-law',
+        slug: 'insurance-product-liability',
         label: 'Insurance & Product Liability Law',
-        href: '/expertise/insurance-product-liability-law',
+        href: '/expertise/insurance-product-liability',
       },
     ],
   },
@@ -140,14 +147,14 @@ export const practiceCategories = [
     ],
     subServices: [
       {
-        slug: 'fintech-law-regulatory-compliance',
+        slug: 'fintech-regulatory-compliance',
         label: 'FinTech Law & Regulatory Compliance',
-        href: '/expertise/fintech-law-regulatory-compliance',
+        href: '/expertise/fintech-regulatory-compliance',
       },
       {
-        slug: 'intellectual-property-ai-advisory',
+        slug: 'intellectual-property-ai',
         label: 'Intellectual Property & AI Legal Advisory',
-        href: '/expertise/intellectual-property-ai-advisory',
+        href: '/expertise/intellectual-property-ai',
       },
     ],
   },
@@ -199,7 +206,7 @@ export const clientSegments = [
   },
 ];
 
-// Complete extracted subpage content for dedicated in-site Practice Area routes (/expertise/:slug)
+// All 11 verified practice areas with canonical SEO URLs (/expertise/:slug)
 export const practiceDetails = [
   {
     slug: 'corporate-legal-advisory',
@@ -207,9 +214,12 @@ export const practiceDetails = [
     categoryNumber: '01',
     categoryTitle: 'Corporate & Commercial',
     title: 'Corporate Legal Advisory',
+    seoH1: 'Corporate Legal Advisory in Dubai & the UAE',
     tagline: 'Corporate legal solutions that grow with your business.',
     overview:
-      'We help founders, boards, and enterprises across the UAE design resilient, investor-aligned corporate structures that support operational agility, stakeholder clarity, and statutory compliance.',
+      'We help founders, boards, and enterprises across Dubai and the UAE design resilient, investor-aligned corporate structures that support operational agility, stakeholder clarity, and statutory compliance.',
+    uaeContext:
+      'UAE businesses operate across distinct regulatory jurisdictions, including mainland commercial frameworks under Federal Decree-Law No. 32 of 2021 and specialized free zone authorities such as DIFC, ADGM, DMCC, and Meydan. Choosing the right holding structure early helps protect shareholder rights and streamlines licensing.',
     capabilities: [
       {
         title: 'Entity Formation Across Jurisdictions',
@@ -222,16 +232,29 @@ export const practiceDetails = [
           'Drafting, vetting, and negotiating shareholder and partnership agreements to balance decision-making power and establish clear exit and governance rights.',
       },
       {
-        title: 'Investment & Compliance Due Diligence',
+        title: 'Commercial Contracts & Restructuring',
         description:
-          'Comprehensive legal due diligence for capital raises, regional expansion, and regulatory audits to preempt exposure and reinforce stakeholder confidence.',
+          'Drafting master service agreements, supplier contracts, joint venture documentation, and corporate restructurings aligned with commercial operations.',
       },
       {
-        title: 'Director Duties & Internal Governance',
+        title: 'Investment Diligence & Board Governance',
         description:
-          'Structuring director responsibilities and internal corporate governance frameworks aligned with UAE Commercial Companies Law and international best practice.',
+          'Comprehensive legal due diligence, director responsibility frameworks, and compliance audits aligned with UAE statutory requirements.',
       },
     ],
+    faqs: [
+      {
+        question: 'Should a UAE venture establish on the mainland or inside a free zone?',
+        answer:
+          'The optimal jurisdiction depends on where your customers are located, regulatory licensing scope, investor preferences, and banking or real-estate needs. VLegal evaluates these operational factors before structuring entity formation.',
+      },
+      {
+        question: 'Why do founders need a bespoke Shareholders Agreement alongside standard constitutional documents?',
+        answer:
+          'Standard company memoranda rarely address vesting, deadlock resolution, transfer restrictions, or reserved board matters in sufficient detail. A tailored Shareholders Agreement aligns expectations and reduces future dispute risk.',
+      },
+    ],
+    relatedSlugs: ['mergers-acquisitions', 'signature-legal-offerings', 'dispute-resolution'],
     relatedCaseIds: ['diamond-commercial-dispute'],
     relatedSegments: ['founders-startups', 'established-companies', 'uhnw-family-offices'],
     imageSrc: '/images/editorial/impact-commercial.webp',
@@ -244,9 +267,12 @@ export const practiceDetails = [
     categoryNumber: '01',
     categoryTitle: 'Corporate & Commercial',
     title: 'Mergers & Acquisitions',
+    seoH1: 'Mergers & Acquisitions Advisory in Dubai & the UAE',
     tagline: 'Navigate the complexities of M&A with precision and confidence.',
     overview:
-      'Complete transaction counsel throughout the buy-side and sell-side lifecycle, engineered around disciplined risk allocation, smooth regulatory clearance, and long-term value preservation.',
+      'Complete buy-side and sell-side legal counsel engineered around disciplined risk allocation, smooth regulatory clearance, and long-term value preservation across UAE and cross-border deals.',
+    uaeContext:
+      'Transactions in the UAE frequently require coordination across Emirate economic departments, free zone registrars, sector regulators, and employment authorities so commercial license transfers, employee liabilities, and asset title pass cleanly at closing.',
     capabilities: [
       {
         title: 'Pre-Deal Structuring & Risk Allocation',
@@ -269,6 +295,19 @@ export const practiceDetails = [
           'Post-deal legal execution covering corporate realignment, employee liability transitions, license transfers, and intellectual property assignments.',
       },
     ],
+    faqs: [
+      {
+        question: 'What is covered during legal due diligence in a UAE business acquisition?',
+        answer:
+          'Legal due diligence typically reviews corporate constitutional records, trade licenses, material commercial contracts, property leases, employment liabilities, intellectual property ownership, and ongoing disputes.',
+      },
+      {
+        question: 'Can VLegal advise both buyers and sellers on UAE SPAs and SHAs?',
+        answer:
+          'Yes. VLegal represents investors, buyers, and selling founders on buy-side and sell-side documentation, disclosure letters, conditions precedent, and post-closing integration.',
+      },
+    ],
+    relatedSlugs: ['corporate-legal-advisory', 'real-estate-construction', 'signature-legal-offerings'],
     relatedCaseIds: ['diamond-commercial-dispute'],
     relatedSegments: ['established-companies', 'founders-startups'],
     imageSrc: '/images/editorial/impact-commercial.webp',
@@ -280,10 +319,13 @@ export const practiceDetails = [
     categoryId: 'dispute-resolution',
     categoryNumber: '02',
     categoryTitle: 'Dispute Resolution',
-    title: 'Dispute Resolution & Legal Representation',
+    title: 'Dispute Resolution',
+    seoH1: 'Dispute Resolution & Legal Strategy in Dubai & the UAE',
     tagline: 'Resolving legal conflicts without compromising your business goals.',
     overview:
-      'Strategic dispute representation and pre-litigation positioning designed to safeguard client rights, contain commercial fallout, and resolve high-stakes disagreements decisively.',
+      'Strategic dispute representation preparation and pre-litigation positioning designed to safeguard client rights, contain commercial fallout, and resolve high-stakes contractual and shareholder disagreements.',
+    uaeContext:
+      'VLegal operates as a licensed UAE legal consultancy firm providing strategic dispute positioning, settlement structuring, evidentiary analysis, and commercial negotiation, coordinating with registered local court advocates whenever formal litigation representation is required.',
     capabilities: [
       {
         title: 'Contractual & Shareholder Dispute Strategy',
@@ -298,24 +340,40 @@ export const practiceDetails = [
       {
         title: 'Evidentiary Defense & Claims Positioning',
         description:
-          'Coordinated preparation for UAE court and arbitral proceedings alongside local advocates, separating civil commercial issues from unfounded criminal allegations.',
+          'Coordinated preparation alongside UAE litigation advocates, separating civil commercial obligations from unfounded criminal complaints.',
       },
     ],
-    relatedCaseIds: ['restaurant-investment-dispute', 'humanitarian-prisoner-aid'],
+    faqs: [
+      {
+        question: 'Does VLegal handle commercial disputes before formal litigation begins?',
+        answer:
+          'Yes. Early pre-dispute strategy, demand positioning, forensic record review, and negotiated mediation often resolve shareholder or contractual disputes efficiently while preserving business value.',
+      },
+      {
+        question: 'How does VLegal coordinate when a dispute requires UAE court advocacy?',
+        answer:
+          'As a UAE legal consultancy, VLegal prepares comprehensive legal strategy, evidentiary chronologies, and commercial settlement frameworks while coordinating seamlessly with licensed local court advocates where formal court appearance is required.',
+      },
+    ],
+    relatedSlugs: ['white-collar-crime', 'corporate-legal-advisory', 'blue-collar-crime'],
+    relatedCaseIds: ['restaurant-investment-dispute', 'diamond-commercial-dispute', 'humanitarian-prisoner-aid'],
     relatedSegments: ['established-companies', 'founders-startups', 'uhnw-family-offices'],
     imageSrc: '/images/editorial/impact-dispute.webp',
     imageAlt: 'Dramatic architectural interior lines with crisp directional light',
     sourceUrl: 'https://www.vlegal.ae/dispute-resolution-legal-representation/',
   },
   {
-    slug: 'white-collar-crime-risk-management',
+    slug: 'white-collar-crime',
     categoryId: 'dispute-resolution',
     categoryNumber: '02',
     categoryTitle: 'Dispute Resolution',
     title: 'White Collar Crime Risk Management',
+    seoH1: 'White Collar Crime Risk Management in Dubai & the UAE',
     tagline: 'Proactive governance, internal investigations, and defense against financial allegations.',
     overview:
       'Focused preventive advisory and strategic defense coordination when commercial disputes, executive conduct questions, or regulatory inquiries escalate into fraud, breach of trust, or embezzlement allegations.',
+    uaeContext:
+      'In UAE commercial disputes, contractual disagreements can sometimes escalate into criminal breach-of-trust or embezzlement complaints under federal penal legislation. Rigorous documentary chronology and governance records help demonstrate the true commercial character of contested transactions.',
     capabilities: [
       {
         title: 'Corporate Risk Audits & Preventive Controls',
@@ -333,6 +391,19 @@ export const practiceDetails = [
           'Structured response protocols for internal fact-finding, document preservation, and engagement with authorities across sensitive executive matters.',
       },
     ],
+    faqs: [
+      {
+        question: 'How can businesses reduce white-collar exposure in partner or management relationships?',
+        answer:
+          'Clear board resolutions, dual-signatory accounting controls, written shareholder investment documentation, and periodic compliance reviews establish objective audit trails.',
+      },
+      {
+        question: 'What should a client do if a commercial dispute leads to criminal allegations?',
+        answer:
+          'Preserve all financial and contractual correspondence immediately and engage qualified UAE legal counsel to coordinate a structured evidentiary response before making informal statements.',
+      },
+    ],
+    relatedSlugs: ['dispute-resolution', 'corporate-legal-advisory', 'blue-collar-crime'],
     relatedCaseIds: ['restaurant-investment-dispute'],
     relatedSegments: ['established-companies', 'uhnw-family-offices'],
     imageSrc: '/images/editorial/impact-dispute.webp',
@@ -340,14 +411,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/who-we-serve/#white-Collar-Crime',
   },
   {
-    slug: 'blue-collar-crime-compliance',
+    slug: 'blue-collar-crime',
     categoryId: 'dispute-resolution',
     categoryNumber: '02',
     categoryTitle: 'Dispute Resolution',
-    title: 'Blue Collar Crime Compliance & Advisory',
+    title: 'Blue Collar Crime Compliance',
+    seoH1: 'Blue Collar Crime Compliance & Advisory in the UAE',
     tagline: 'Protecting workplace integrity, statutory compliance, and human dignity across operations.',
     overview:
       'Practical legal compliance and crisis support helping employers and vulnerable individuals navigate UAE labour-related, workplace, and financial-default enforcement matters responsibly.',
+    uaeContext:
+      'Organizations operating workforce-intensive operations across construction, logistics, and hospitality benefit from clear labour compliance protocols and humane resolution pathways when financial default or workplace disputes arise.',
     capabilities: [
       {
         title: 'Operational & Workplace Compliance Advisory',
@@ -365,6 +439,19 @@ export const practiceDetails = [
           'Coordinating legal documentation and humanitarian support alongside authorities where indigent detainees lack access to procedural representation.',
       },
     ],
+    faqs: [
+      {
+        question: 'Who does VLegal assist in financial-default or enforcement matters?',
+        answer:
+          'Beyond advising corporate employers on compliant workplace governance, Vishal Tinani has personally led humanitarian and pro bono coordination supporting insolvent detainees across the UAE.',
+      },
+      {
+        question: 'Can structured settlements resolve civil enforcement detention in the UAE?',
+        answer:
+          'Where creditors and authorities engage constructively, mediated settlement plans, verified documentation, and humanitarian assistance can support lawful resolution.',
+      },
+    ],
+    relatedSlugs: ['dispute-resolution', 'white-collar-crime', 'real-estate-construction'],
     relatedCaseIds: ['humanitarian-prisoner-aid'],
     relatedSegments: ['established-companies', 'ngos-embassies'],
     imageSrc: '/images/editorial/impact-humanitarian.webp',
@@ -372,14 +459,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/who-we-serve/#Blue-Collar-Crime',
   },
   {
-    slug: 'real-estate-construction-law',
+    slug: 'real-estate-construction',
     categoryId: 'real-estate-construction',
     categoryNumber: '03',
     categoryTitle: 'Real Estate & Construction',
     title: 'Real Estate & Construction Law',
+    seoH1: 'Real Estate & Construction Legal Advisory in Dubai & the UAE',
     tagline: 'End-to-end legal support for property and development transactions.',
     overview:
-      'We advise developers, hospitality operators, brokers, and private investors across Dubai, Ras Al Khaimah, and the wider UAE throughout every stage of the real estate and construction lifecycle.',
+      'We advise developers, hospitality operators, brokers, and private investors across Dubai, Ras Al Khaimah, Fujairah, and the wider UAE throughout every stage of the real estate and construction lifecycle.',
+    uaeContext:
+      'UAE property developments are governed by Emirate land departments, RERA escrow and off-plan rules in Dubai, freehold designation regulations, and standard FIDIC construction contracts allocating delay, variation, and defect risk.',
     capabilities: [
       {
         title: 'FIDIC Construction & Design Contracts',
@@ -404,9 +494,22 @@ export const practiceDetails = [
       {
         title: 'Tenancy & Development Dispute Resolution',
         description:
-          'Representing landlords, tenants, and project stakeholders in tenancy disputes, delay claims, arbitration, and structured mediation.',
+          'Advising landlords, tenants, and project stakeholders in tenancy disputes, delay claims, arbitration preparation, and structured mediation.',
       },
     ],
+    faqs: [
+      {
+        question: 'What should buyers verify before signing a UAE off-plan or secondary SPA?',
+        answer:
+          'Buyers should confirm project RERA and escrow registration, completion milestones, termination and delay remedies, service-charge obligations, and title transfer conditions before executing binding commitments.',
+      },
+      {
+        question: 'Why are tailored FIDIC amendments important for UAE construction projects?',
+        answer:
+          'Standard FIDIC templates require careful Particular Conditions addressing payment certification, force majeure, variation approvals, liquidated damages, and local dispute forums.',
+      },
+    ],
+    relatedSlugs: ['corporate-legal-advisory', 'mergers-acquisitions', 'insurance-product-liability'],
     relatedCaseIds: [],
     relatedSegments: ['established-companies', 'uhnw-family-offices'],
     imageSrc: '/images/editorial/expertise-realestate.webp',
@@ -414,14 +517,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/real-estate-construction-law/',
   },
   {
-    slug: 'aviation-law-compliance',
+    slug: 'aviation-law',
     categoryId: 'aviation-insurance-liability',
     categoryNumber: '04',
     categoryTitle: 'Aviation, Insurance & Liability',
     title: 'Aviation Law & Compliance',
+    seoH1: 'Aviation Law & GCAA Compliance Advisory in the UAE',
     tagline: 'Focused legal solutions for the aviation industry.',
     overview:
       'Sector-specific regulatory, transactional, and liability counsel for private charter operators, aircraft lessors, airport vendors, and commercial UAV enterprises operating across UAE airspace.',
+    uaeContext:
+      'Commercial and private aviation in the United Arab Emirates operates under General Civil Aviation Authority (GCAA) safety, airworthiness, and registry rules alongside applicable international aviation conventions.',
     capabilities: [
       {
         title: 'Aircraft Leasing & GCAA Registration',
@@ -434,9 +540,9 @@ export const practiceDetails = [
           'Drafting and reviewing operational vendor agreements for airport services, maintenance support, and high-risk route insurer protocols.',
       },
       {
-        title: 'International Aviation Liability Defense',
+        title: 'International Aviation Liability Strategy',
         description:
-          'Representing aviation operators and stakeholders in liability claims and regulatory inquiries under international aviation conventions.',
+          'Advising aviation operators and stakeholders on liability defense positioning and regulatory inquiries under international conventions.',
       },
       {
         title: 'Commercial UAV & Airspace Compliance',
@@ -444,6 +550,19 @@ export const practiceDetails = [
           'Advising drone operators and technology enterprises on licensing frameworks, operational restrictions, and UAE airspace governance.',
       },
     ],
+    faqs: [
+      {
+        question: 'Does VLegal assist with commercial and private aircraft lease agreements?',
+        answer:
+          'Yes. VLegal reviews dry and wet leases, maintenance reserve terms, redelivery obligations, insurance requirements, and GCAA regulatory documentation.',
+      },
+      {
+        question: 'What legal compliance considerations apply to commercial UAV operators in the UAE?',
+        answer:
+          'Commercial drone operators must adhere to federal and Emirate airspace approvals, operator registration, privacy restrictions, and liability insurance mandates.',
+      },
+    ],
+    relatedSlugs: ['insurance-product-liability', 'corporate-legal-advisory', 'dispute-resolution'],
     relatedCaseIds: [],
     relatedSegments: ['established-companies', 'uhnw-family-offices'],
     imageSrc: '/images/editorial/expertise-aviation.webp',
@@ -451,14 +570,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/aviation-law-compliance/',
   },
   {
-    slug: 'insurance-product-liability-law',
+    slug: 'insurance-product-liability',
     categoryId: 'aviation-insurance-liability',
     categoryNumber: '04',
     categoryTitle: 'Aviation, Insurance & Liability',
     title: 'Insurance & Product Liability Law',
+    seoH1: 'Insurance & Product Liability Advisory in Dubai & the UAE',
     tagline: 'Enforcing insurance rights and minimizing product liability exposure.',
     overview:
       'Dedicated coverage analysis, claims recovery strategy, and contractual indemnity structuring for businesses operating in high-liability consumer, healthcare, hospitality, and industrial sectors.',
+    uaeContext:
+      'Commercial operators in the UAE depend on watertight alignment between underlying operational risks, insurance policy exclusions, notification deadlines, and upstream supplier indemnities under UAE civil and commercial law.',
     capabilities: [
       {
         title: 'Policy Analysis & Coverage Enforcement',
@@ -476,6 +598,19 @@ export const practiceDetails = [
           'Drafting and enforcing upstream supplier indemnity clauses, limitation-of-liability frameworks, and recall risk allocation terms.',
       },
     ],
+    faqs: [
+      {
+        question: 'How does VLegal assist when a commercial insurer disputes policy coverage?',
+        answer:
+          'We examine policy wording, endorsements, exclusions, and claim notice records to build a structured contractual and factual position supporting coverage recovery.',
+      },
+      {
+        question: 'Why review supplier indemnities alongside insurance policies?',
+        answer:
+          'Gaps between manufacturer indemnities and policy deductibles or exclusions can leave local distributors exposed during product recalls or tort claims.',
+      },
+    ],
+    relatedSlugs: ['aviation-law', 'real-estate-construction', 'dispute-resolution'],
     relatedCaseIds: [],
     relatedSegments: ['established-companies'],
     imageSrc: '/images/editorial/expertise-aviation.webp',
@@ -483,14 +618,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/insurance-product-liability-law/',
   },
   {
-    slug: 'fintech-law-regulatory-compliance',
+    slug: 'fintech-regulatory-compliance',
     categoryId: 'technology-fintech-ip',
     categoryNumber: '05',
     categoryTitle: 'Technology, FinTech & Intellectual Property',
-    title: 'FinTech Law & Regulatory Compliance',
+    title: 'FinTech & Regulatory Compliance',
+    seoH1: 'FinTech Law & Regulatory Compliance in Dubai & the UAE',
     tagline: 'Build your FinTech venture on a strong legal foundation.',
     overview:
       'Practical licensing, venture documentation, and digital-asset compliance guidance enabling FinTech founders and platforms to scale responsibly within UAE financial free zones and virtual-asset regimes.',
+    uaeContext:
+      'UAE FinTech ventures navigate overlapping frameworks across the Central Bank of the UAE (CBUAE), Dubai VARA for virtual assets, DIFC DFSA, and ADGM FSRA, making early jurisdictional scoping essential.',
     capabilities: [
       {
         title: 'VARA, FSRA & DFSA Licensing Strategy',
@@ -500,12 +638,12 @@ export const practiceDetails = [
       {
         title: 'Startup Financing & Incentive Instruments',
         description:
-          'Drafting SAFEs, convertible instruments, employee stock option plans (ESOPs), and token or equity documentation for founders and institutional investors.',
+          'Drafting SAFEs, convertible instruments, employee stock option plans (ESOPs), and equity documentation for founders and institutional investors.',
       },
       {
         title: 'Digital Asset & Platform Compliance Audits',
         description:
-          'Conducting regulatory, user-terms, and risk audits for crypto product offerings, Web3 platforms, and digital marketplaces.',
+          'Conducting regulatory, user-terms, AML governance, and risk audits for crypto product offerings, Web3 platforms, and digital marketplaces.',
       },
       {
         title: 'Commercial & Investor Negotiations',
@@ -513,6 +651,19 @@ export const practiceDetails = [
           'Structured negotiation strategies built to resolve diligence issues and preserve long-term alignment between founders, partners, and regulators.',
       },
     ],
+    faqs: [
+      {
+        question: 'Which UAE regulators oversee FinTech and virtual-asset activities?',
+        answer:
+          'Depending on business activity and location, oversight falls under Dubai VARA, DIFC DFSA, ADGM FSRA, the UAE Central Bank, or the Securities and Commodities Authority.',
+      },
+      {
+        question: 'Can VLegal assist with SAFEs, convertible notes, and UAE ESOP structures?',
+        answer:
+          'Yes. We structure early-stage and growth venture instruments adapted for UAE holding companies and free zone entities.',
+      },
+    ],
+    relatedSlugs: ['intellectual-property-ai', 'corporate-legal-advisory', 'mergers-acquisitions'],
     relatedCaseIds: [],
     relatedSegments: ['founders-startups', 'digital-creators', 'established-companies'],
     imageSrc: '/images/editorial/expertise-fintech.webp',
@@ -520,14 +671,17 @@ export const practiceDetails = [
     sourceUrl: 'https://www.vlegal.ae/fintech-law-regulatory-compliance/',
   },
   {
-    slug: 'intellectual-property-ai-advisory',
+    slug: 'intellectual-property-ai',
     categoryId: 'technology-fintech-ip',
     categoryNumber: '05',
     categoryTitle: 'Technology, FinTech & Intellectual Property',
-    title: 'Intellectual Property & AI Legal Advisory',
+    title: 'Intellectual Property & AI',
+    seoH1: 'Intellectual Property & AI Legal Advisory in Dubai & the UAE',
     tagline: 'Safeguard your creations, algorithms, and digital assets.',
     overview:
       'Forward-looking intellectual property protection, AI authorship strategy, and licensing governance tailored for technology builders, digital creators, and modern media platforms.',
+    uaeContext:
+      'Operating under UAE Federal Decree-Law No. 38 of 2021 on Copyrights and Neighbouring Rights, federal trademark law, and the UAE PDPL, modern technology businesses require clear IP assignment and AI licensing boundaries.',
     capabilities: [
       {
         title: 'AI Works & Proprietary Algorithm Protection',
@@ -550,11 +704,77 @@ export const practiceDetails = [
           'Drafting end-user agreements, creator terms, data protection policies, and platform IP compliance audits.',
       },
     ],
+    faqs: [
+      {
+        question: 'How can companies protect software code and AI-assisted digital works in the UAE?',
+        answer:
+          'Effective protection combines unambiguous IP assignment clauses in employment and contractor contracts, strict trade-secret confidentiality, platform licensing terms, and copyright/trademark registrations.',
+      },
+      {
+        question: 'Does VLegal advise digital creators and media brands on licensing disputes?',
+        answer:
+          'Yes. VLegal supports digital creators, agencies, and technology platforms on brand contracts, unauthorized usage challenges, and commercial licensing frameworks.',
+      },
+    ],
+    relatedSlugs: ['fintech-regulatory-compliance', 'corporate-legal-advisory', 'signature-legal-offerings'],
     relatedCaseIds: [],
     relatedSegments: ['digital-creators', 'founders-startups', 'established-companies'],
     imageSrc: '/images/editorial/expertise-fintech.webp',
     imageAlt: 'Architectural perspective of Dubai Museum of the Future and Emirates Towers',
     sourceUrl: 'https://www.vlegal.ae/intellectual-property-al-legal-advisor/',
+  },
+  {
+    slug: 'signature-legal-offerings',
+    categoryId: 'corporate-commercial',
+    categoryNumber: '01',
+    categoryTitle: 'Corporate & Commercial',
+    title: 'Signature Legal Offerings',
+    seoH1: 'Signature Legal Offerings & Bespoke Retainers in the UAE',
+    tagline: 'Tailored outside general counsel and cross-disciplinary strategic mandates.',
+    overview:
+      'Designed for founders, family offices, diplomatic stakeholders, and scaling enterprises that require responsive senior legal partnership across corporate governance, commercial negotiation, and multi-jurisdictional strategy.',
+    uaeContext:
+      'Extracted from VLegal Signature Legal Offerings in Dubai and Fujairah, this mandate brings Vishal Tinani Legal Consultants alongside your leadership team without rigid, siloed legal templates.',
+    capabilities: [
+      {
+        title: 'Fractional & Outside General Counsel',
+        description:
+          'Ongoing strategic board counsel, executive contract vetting, and proactive regulatory planning tailored to your operational cadence.',
+      },
+      {
+        title: 'Cross-Border & Diplomatic Advisory',
+        description:
+          'Structured cross-border coordination for NGOs, embassies, family offices, and international founders operating between the UAE, India, and Europe.',
+      },
+      {
+        title: 'High-Stakes Commercial Negotiations',
+        description:
+          'Senior negotiation leadership across strategic joint ventures, brand partnerships, supplier turnarounds, and confidential settlements.',
+      },
+      {
+        title: 'Bespoke Founder & Family Office Mandates',
+        description:
+          'Confidential asset holding reviews, stakeholder alignment, and long-horizon risk mitigation across diversified ventures.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who is Signature Legal Offerings designed for?',
+        answer:
+          'Founders, growing enterprises, UHNWIs, family offices, NGOs, and embassies requiring dedicated, cross-practice legal advisory integrated around commercial decision-making.',
+      },
+      {
+        question: 'How does an engagement begin with VLegal?',
+        answer:
+          'Every engagement starts with a confidential conflict check and introductory consultation by email or telephone to define scope and written engagement terms.',
+      },
+    ],
+    relatedSlugs: ['corporate-legal-advisory', 'dispute-resolution', 'mergers-acquisitions'],
+    relatedCaseIds: ['humanitarian-prisoner-aid', 'diamond-commercial-dispute'],
+    relatedSegments: ['founders-startups', 'uhnw-family-offices', 'ngos-embassies'],
+    imageSrc: '/images/editorial/impact-commercial.webp',
+    imageAlt: 'Dubai commercial district towers graded in deep heritage-olive twilight',
+    sourceUrl: 'https://www.vlegal.ae/who-we-serve/#signatureLegalOffering',
   },
 ];
 

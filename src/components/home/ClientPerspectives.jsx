@@ -14,6 +14,8 @@ import {
   useMotionCapability,
 } from '../../utils/motion';
 import { navigate } from '../../utils/router';
+import { isMailtoHref } from '../../utils/contactEmail';
+import { trackEmailCtaClick } from '../../utils/analytics';
 import styles from './ClientPerspectives.module.css';
 
 export default function ClientPerspectives() {
@@ -212,11 +214,13 @@ export default function ClientPerspectives() {
                 href={testimonialsSection.cta.href}
                 target={testimonialsSection.cta.external ? '_blank' : undefined}
                 rel={testimonialsSection.cta.external ? 'noopener noreferrer' : undefined}
-                onClick={
-                  !testimonialsSection.cta.external
-                    ? (e) => navigate(testimonialsSection.cta.href, e)
-                    : undefined
-                }
+                onClick={(e) => {
+                  if (isMailtoHref(testimonialsSection.cta.href)) {
+                    trackEmailCtaClick(testimonialsSection.cta.label, '/#perspectives');
+                  } else if (!testimonialsSection.cta.external) {
+                    navigate(testimonialsSection.cta.href, e);
+                  }
+                }}
                 className={styles.darkCta}
               >
                 <span>{testimonialsSection.cta.label}</span>

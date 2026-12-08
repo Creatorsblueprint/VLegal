@@ -1,0 +1,445 @@
+.pageMain {
+  position: relative;
+  z-index: 5;
+  background-color: var(--vlegal-black-forest);
+}
+
+.heroBand {
+  background: radial-gradient(
+    ellipse 78% 70% at 50% 0%,
+    #19281C 0%,
+    #0C170F 54%,
+    #07100B 100%
+  );
+  padding-top: calc(var(--vlegal-nav-height-desktop) + clamp(2.25rem, 4.5vw, 3.75rem));
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  border-bottom: 1px solid var(--vlegal-hairline-jade);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78125rem;
+  color: var(--vlegal-text-muted);
+}
+
+.crumbLink:hover {
+  color: var(--vlegal-ivory);
+}
+
+.crumbSep {
+  opacity: 0.45;
+}
+
+.crumbCurrent {
+  color: var(--vlegal-ivory);
+  font-weight: 600;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: end;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 0.75rem;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.heroTitle {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(2.55rem, 4.8vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--vlegal-ivory);
+}
+
+.heroSubtitle {
+  font-family: var(--font-playfair);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.75vw, 1.48rem);
+  line-height: 1.32;
+  color: var(--vlegal-text-body);
+}
+
+.heroOverview,
+.heroPhilosophy {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.96875rem;
+  line-height: 1.62;
+  color: var(--vlegal-text-muted);
+  max-width: 58ch;
+}
+
+.heroActions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}
+
+.portraitStage {
+  margin: 0;
+  width: 100%;
+  height: clamp(320px, 34vw, 460px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.portraitImg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.56) 86%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.56) 86%,
+    transparent 99%
+  );
+}
+
+/* Warm Ivory Credentials Band */
+.ivoryBand {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 18%,
+    #F6F1E8 0%,
+    #EFEAE0 58%,
+    #EAE3D7 100%
+  );
+  color: var(--vlegal-black-forest);
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.credentialsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: start;
+}
+
+.credColumn,
+.honoursColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ivoryEyebrow {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #46533D;
+}
+
+.ivoryHeading {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--vlegal-black-forest);
+}
+
+.ivoryText {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.96875rem;
+  line-height: 1.66;
+  color: #263022;
+}
+
+.listGroup {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.subTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--vlegal-black-forest);
+}
+
+.ruledList {
+  border-top: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.ruledItem {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.1);
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9375rem;
+  line-height: 1.54;
+  color: #212A1F;
+}
+
+.recognitionCard {
+  padding: 1.35rem 1.45rem;
+  background-color: var(--vlegal-black-forest);
+  color: var(--vlegal-ivory);
+  border-radius: var(--vlegal-radius-sharp);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.falconRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.falconLogo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.cardKicker {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.cardTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--vlegal-ivory);
+}
+
+.cardCopy {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.875rem;
+  line-height: 1.52;
+  color: var(--vlegal-text-body);
+}
+
+.honourItems {
+  border-top: 1px solid rgba(7, 16, 11, 0.14);
+}
+
+.honourEntry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid rgba(7, 16, 11, 0.1);
+}
+
+.honourName {
+  display: block;
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--vlegal-black-forest);
+}
+
+.honourAttr {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.8125rem;
+  color: #46533D;
+}
+
+.honourYear {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #37412D;
+  flex-shrink: 0;
+}
+
+.socialConnect {
+  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.35rem;
+}
+
+.ivoryAnchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--vlegal-black-forest);
+  border-bottom: 1px solid rgba(7, 16, 11, 0.35);
+  padding-bottom: 0.12rem;
+}
+
+.ivoryAnchor:hover {
+  border-bottom-color: var(--vlegal-black-forest);
+}
+
+/* Links Band */
+.linksBand {
+  background-color: var(--vlegal-black-forest);
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  border-top: 1px solid var(--vlegal-hairline-jade);
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.linkCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  color: var(--vlegal-ivory);
+}
+
+.linkStack {
+  border-top: 1px solid var(--vlegal-hairline-jade);
+}
+
+.darkRowLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--vlegal-hairline);
+  color: var(--vlegal-ivory);
+  transition: color var(--vlegal-transition-fast);
+}
+
+.darkRowLink:hover {
+  color: var(--vlegal-ivory-peak);
+}
+
+.darkRowLink svg {
+  color: var(--vlegal-soft-jade);
+  flex-shrink: 0;
+  transition: transform var(--vlegal-transition-fast);
+}
+
+.darkRowLink:hover svg {
+  transform: translateX(3px);
+  color: var(--vlegal-ivory);
+}
+
+.rowMeta {
+  display: block;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.rowTitle {
+  display: block;
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin-top: 0.12rem;
+}
+
+.pressBlock {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vlegal-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pressList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+.pressAnchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--vlegal-text-body);
+  border-bottom: 1px solid rgba(155, 163, 136, 0.3);
+  padding-bottom: 0.15rem;
+}
+
+.pressAnchor:hover {
+  color: var(--vlegal-ivory);
+  border-bottom-color: var(--vlegal-ivory);
+}
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .credentialsGrid,
+  .linksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .portraitStage {
+    order: -1;
+    height: 290px;
+  }
+}

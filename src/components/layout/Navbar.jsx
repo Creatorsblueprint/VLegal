@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { navItems, consultationCta } from '../../data/navigation';
 import { navigate } from '../../utils/router';
+import { isMailtoHref } from '../../utils/contactEmail';
+import { trackEmailCtaClick } from '../../utils/analytics';
 import MobileMenu from './MobileMenu';
 import styles from './Navbar.module.css';
 
@@ -57,6 +59,10 @@ export default function Navbar() {
   }, []);
 
   const handleAnchorClick = (e, href) => {
+    if (isMailtoHref(href)) {
+      trackEmailCtaClick(consultationCta.label, 'navbar');
+      return;
+    }
     if (href.startsWith('#') || href.startsWith('/')) {
       navigate(href, e);
     }

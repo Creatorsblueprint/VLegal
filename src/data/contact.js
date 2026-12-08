@@ -1,13 +1,18 @@
+import {
+  VLEGAL_CONTACT_EMAIL,
+  getGeneralConsultationMailto,
+} from '../utils/contactEmail';
+
 export const verifiedContact = {
   entityName: 'Vishal Tinani Legal Consultants',
   brandName: 'VLegal',
   phoneDisplay: '+971 56 337 1855',
   phoneHref: 'tel:+971563371855',
-  primaryEmail: 'legal@vishaltinani.com',
-  primaryEmailHref: 'mailto:legal@vishaltinani.com',
+  primaryEmail: VLEGAL_CONTACT_EMAIL,
+  primaryEmailHref: `mailto:${VLEGAL_CONTACT_EMAIL}`,
   secondaryEmail: 'info@vishaltinani.com',
   secondaryEmailHref: 'mailto:info@vishaltinani.com',
-  consultationUrl: 'https://www.vlegal.ae/contact-us/',
+  consultationUrl: getGeneralConsultationMailto(),
   offices: [
     {
       id: 'dubai',

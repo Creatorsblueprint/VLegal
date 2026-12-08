@@ -35,13 +35,13 @@ export function useMotionCapability() {
 
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(max-width: 768px)').matches
+      ? window.matchMedia('(max-width: 960px)').matches
       : false
   );
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
-    const mq = window.matchMedia('(max-width: 768px)');
+    const mq = window.matchMedia('(max-width: 960px)');
     const onChange = (event) => setIsMobile(event.matches);
     setIsMobile(mq.matches);
     mq.addEventListener('change', onChange);

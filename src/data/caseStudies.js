@@ -1,25 +1,29 @@
+import { getCaseStudyEnquiryMailto } from '../utils/contactEmail';
+
 export const impactSection = {
   eyebrow: 'OUR IMPACT',
   heading: 'Making a difference.',
   supporting: 'Real matters. Meaningful outcomes.',
   primaryCta: {
-    label: 'Explore Our Impact',
-    href: 'https://www.vlegal.ae/news/',
-    external: true,
+    label: 'Discuss Your Case',
+    href: getCaseStudyEnquiryMailto(),
+    external: false,
   },
   secondaryCta: {
     label: 'Discuss Your Case',
-    href: '#consultation',
+    href: getCaseStudyEnquiryMailto(),
     external: false,
   },
   disclaimer:
     'Past legal outcomes depend on individual facts and circumstances and do not guarantee similar results in future matters.',
 };
 
-// Homepage Section 02 features 3 selected stories with zero public monetary figures
+// Homepage Section 02 & indexable Case Study detail pages (/impact/:slug) with zero public monetary figures
 export const featuredImpactStories = [
   {
     id: 'humanitarian-prisoner-aid',
+    slug: 'humanitarian-legal-assistance',
+    href: '/impact/humanitarian-legal-assistance',
     number: '01',
     featured: true,
     category: 'Humanitarian Legal Assistance',
@@ -31,6 +35,7 @@ export const featuredImpactStories = [
     imageAlt: 'Sunlit stone architectural colonnade casting geometric olive and ivory shadows',
     illustrative: true,
     illustrativeNote: 'Illustrative architectural study',
+    relatedPracticeSlugs: ['blue-collar-crime', 'dispute-resolution', 'signature-legal-offerings'],
     detail: {
       overview:
         'A sustained personal humanitarian commitment by Vishal Tinani assisting indigent and insolvent detainees in resolving financial-default detention matters across the UAE.',
@@ -53,6 +58,8 @@ export const featuredImpactStories = [
   },
   {
     id: 'restaurant-investment-dispute',
+    slug: 'restaurant-investment-dispute',
+    href: '/impact/restaurant-investment-dispute',
     number: '02',
     featured: false,
     category: 'Dispute Resolution',
@@ -64,6 +71,7 @@ export const featuredImpactStories = [
     imageAlt: 'Dramatic dark architectural interior geometry with directional rays of light',
     illustrative: true,
     illustrativeNote: 'Illustrative architectural study',
+    relatedPracticeSlugs: ['dispute-resolution', 'white-collar-crime', 'corporate-legal-advisory'],
     detail: {
       overview:
         'Defense representation in a published UAE hospitality and restaurant investment dispute where serious criminal embezzlement claims were asserted amid commercial disagreement.',
@@ -86,6 +94,8 @@ export const featuredImpactStories = [
   },
   {
     id: 'diamond-commercial-dispute',
+    slug: 'commercial-dispute-diamond-jewellery',
+    href: '/impact/commercial-dispute-diamond-jewellery',
     number: '03',
     featured: false,
     category: 'Commercial Legal Advisory',
@@ -97,6 +107,7 @@ export const featuredImpactStories = [
     imageAlt: 'Dubai commercial district skyline graded in heritage olive and warm ivory',
     illustrative: true,
     illustrativeNote: 'Illustrative architectural study',
+    relatedPracticeSlugs: ['corporate-legal-advisory', 'mergers-acquisitions', 'dispute-resolution'],
     detail: {
       overview:
         'Strategic legal advisory in a significant UAE and international bullion, diamond, and gold jewellery consignment dispute heard before the Dubai Courts.',
@@ -106,8 +117,8 @@ export const featuredImpactStories = [
         'Supported cross-border legal coordination and structured contractual and evidentiary analysis across the dispute lifecycle.',
       outcome:
         'Documented Dubai Courts judgment ordering full repayment and accountability on the disputed consignment obligation.',
-      attribution: 'Clarify exact counsel/advisory role wording on dedicated Case Outcomes page.',
-      internalMonetaryReference: 'AED 55M+ / Rs 140 crore (withheld from homepage display per client direction)',
+      attribution: 'Published commercial court outcome reported in regional and international press.',
+      internalMonetaryReference: 'AED 55M+ / Rs 140 crore (withheld from public display per client direction)',
       showMonetaryPublicly: false,
       requiresClientApproval: true,
       sources: [
@@ -124,7 +135,11 @@ export const featuredImpactStories = [
   },
 ];
 
-// Additional published matters preserved for dedicated Case Outcomes architecture
+export function getCaseStudyBySlug(slug) {
+  return featuredImpactStories.find((story) => story.slug === slug) || null;
+}
+
+// Additional published matters preserved internally pending full client copy approval
 export const archivedCaseStudies = [
   {
     id: 'hospitality-tort-defense',

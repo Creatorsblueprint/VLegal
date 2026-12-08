@@ -4,29 +4,32 @@ import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { verifiedContact } from '../../data/contact';
 import {
   DISTANCES,
-  DURATIONS,
-  EASE_EDITORIAL,
   EditorialHeading,
   EditorialReveal,
-  VIEWPORT_ONCE,
   useAnchorHighlight,
   useMotionCapability,
 } from '../../utils/motion';
+import {
+  getGeneralConsultationMailto,
+  getServiceEnquiryMailto,
+} from '../../utils/contactEmail';
+import { trackEmailCtaClick, trackPhoneClick } from '../../utils/analytics';
 import Button from '../ui/Button';
 import styles from './Consultation.module.css';
 
-export default function Consultation() {
+export default function Consultation({ practiceArea = null }) {
   const sectionRef = useRef(null);
-  const { shouldAnimate, isMobile } = useMotionCapability();
+  const { shouldAnimate } = useMotionCapability();
   const isHighlighted = useAnchorHighlight('consultation', 1650);
+  const consultationHref = practiceArea
+    ? getServiceEnquiryMailto(practiceArea)
+    : getGeneralConsultationMailto();
 
-  const parallaxActive = shouldAnimate && !isMobile;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'end start'],
+    offset: ['start end', 'center 58%'],
   });
-  const ambientY = useTransform(scrollYProgress, [0, 1], ['-24px', '24px']);
-  const ambientOpacity = useTransform(scrollYProgress, [0, 0.4, 0.75, 1], [0.4, 0.95, 0.95, 0.55]);
+  const shadowCurtainOpacity = useTransform(scrollYProgress, [0, 1], [0.48, 0]);
 
   return (
     <section
@@ -36,12 +39,14 @@ export default function Consultation() {
       data-highlighted={isHighlighted ? 'true' : 'false'}
       aria-labelledby="vlegal-consultation-heading"
     >
-      {/* Scroll-driven architectural spotlight layer */}
-      <motion.div
-        className={styles.ambientLight}
-        aria-hidden="true"
-        style={parallaxActive ? { y: ambientY, opacity: ambientOpacity } : undefined}
-      />
+      {/* Controlled shadow curtain lifting gently to frame the final consultation stage */}
+      {shouldAnimate && (
+        <motion.div
+          className={styles.shadowCurtain}
+          aria-hidden="true"
+          style={{ opacity: shadowCurtainOpacity }}
+        />
+      )}
 
       <div className={`vlegal-container ${styles.consultationInner}`}>
         <EditorialReveal className={styles.centerStage} delay={0} distance={DISTANCES.sm}>
@@ -54,20 +59,13 @@ export default function Consultation() {
           </p>
 
           <div className={styles.ctaWrap}>
-            {shouldAnimate && (
-              <motion.span
-                className={styles.ctaIllumination}
-                aria-hidden="true"
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 0.95, scale: 1 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: DURATIONS.slow, delay: 0.18, ease: EASE_EDITORIAL }}
-              />
-            )}
             <Button
               variant="primary"
-              href={verifiedContact.consultationUrl}
-              external={true}
+              href={consultationHref}
+              external={false}
+              onClick={() =>
+                trackEmailCtaClick('Book a Consultation', 'consultation-band', practiceArea)
+              }
               icon={<ArrowRight size={15} strokeWidth={1.85} aria-hidden="true" />}
             >
               Book a Consultation
@@ -76,7 +74,11 @@ export default function Consultation() {
         </EditorialReveal>
 
         <EditorialReveal className={styles.directBar} delay={0.12} distance={DISTANCES.xs}>
-          <a href={verifiedContact.phoneHref} className={styles.contactItem}>
+          <a
+            href={verifiedContact.phoneHref}
+            className={styles.contactItem}
+            onClick={() => trackPhoneClick('consultation-band')}
+          >
             <span className={styles.contactIcon} aria-hidden="true">
               <Phone size={15} strokeWidth={1.6} />
             </span>
@@ -86,7 +88,11 @@ export default function Consultation() {
             </div>
           </a>
 
-          <a href={verifiedContact.primaryEmailHref} className={styles.contactItem}>
+          <a
+            href={verifiedContact.primaryEmailHref}
+            className={styles.contactItem}
+            onClick={() => trackEmailCtaClick('Direct Email', 'consultation-band', practiceArea)}
+          >
             <span className={styles.contactIcon} aria-hidden="true">
               <Mail size={15} strokeWidth={1.6} />
             </span>

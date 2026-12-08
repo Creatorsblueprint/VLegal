@@ -1,7 +1,7 @@
 .expertiseSection {
   position: relative;
   z-index: 5;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 132px;
   width: 100%;
   overflow-x: clip;
   background: radial-gradient(
@@ -13,16 +13,16 @@
   padding-block: clamp(4.5rem, 8.5vw, 7.25rem);
 }
 
-.ambientLight {
+.lightingVeil {
   position: absolute;
-  inset: -12% 0;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(
-    ellipse 64% 52% at 76% 45%,
-    rgba(55, 65, 45, 0.24) 0%,
-    rgba(22, 36, 24, 0.14) 48%,
-    transparent 82%
+  background: linear-gradient(
+    115deg,
+    rgba(7, 16, 11, 0.12) 0%,
+    rgba(22, 36, 24, 0.34) 55%,
+    rgba(55, 65, 45, 0.22) 100%
   );
 }
 
@@ -251,7 +251,7 @@
 /* Sticky Right Visual Stage */
 .visualStage {
   position: sticky;
-  top: 108px;
+  top: 144px;
 }
 
 .visualFrame {
@@ -362,6 +362,7 @@
 
 @media (max-width: 960px) {
   .expertiseSection {
+    scroll-margin-top: 72px;
     padding-block: 3.75rem;
   }
 

@@ -8,10 +8,13 @@ import {
   EASE_EDITORIAL,
   EditorialHeading,
   EditorialReveal,
+  VIEWPORT_ONCE,
   useAnchorHighlight,
   useMotionCapability,
 } from '../../utils/motion';
 import { navigate } from '../../utils/router';
+import { getServiceEnquiryMailto } from '../../utils/contactEmail';
+import { trackEmailCtaClick, trackExpertiseNavigation } from '../../utils/analytics';
 import Button from '../ui/Button';
 import styles from './LegalExpertise.module.css';
 
@@ -24,15 +27,19 @@ export default function LegalExpertise() {
   const { shouldAnimate, isMobile } = useMotionCapability();
   const isHighlighted = useAnchorHighlight('expertise', 1650);
 
-  const parallaxActive = shouldAnimate && !isMobile;
+  const isDesktopScroll = shouldAnimate && !isMobile;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const ambientY = useTransform(scrollYProgress, [0, 1], ['-28px', '28px']);
-  const ambientOpacity = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0.45, 0.92, 0.92, 0.48]);
+  const lightingVeilOpacity = useTransform(scrollYProgress, [0, 0.35, 0.72, 1], [0.24, 0.86, 0.86, 0.32]);
 
   const activeCategory = practiceCategories[activeIndex] || practiceCategories[0];
+  const activeMobileCategory = practiceCategories.find((c) => c.id === mobileOpenId);
+  const selectedPracticeTitle = isMobile
+    ? activeMobileCategory?.title || activeCategory.title
+    : activeCategory.title;
+  const serviceMailtoHref = getServiceEnquiryMailto(selectedPracticeTitle);
 
   const handleTriggerKeyDown = (event, idx) => {
     if (event.key === 'ArrowDown') {
@@ -56,11 +63,11 @@ export default function LegalExpertise() {
       data-highlighted={isHighlighted ? 'true' : 'false'}
       aria-labelledby="vlegal-expertise-heading"
     >
-      {/* Scroll-driven architectural lighting wash */}
+      {/* Controlled directional heritage-olive architectural light veil */}
       <motion.div
-        className={styles.ambientLight}
+        className={styles.lightingVeil}
         aria-hidden="true"
-        style={parallaxActive ? { y: ambientY, opacity: ambientOpacity } : undefined}
+        style={isDesktopScroll ? { opacity: lightingVeilOpacity } : undefined}
       />
 
       <div className={`vlegal-container ${styles.expertiseInner}`}>
@@ -77,14 +84,26 @@ export default function LegalExpertise() {
         </header>
 
         {/* Desktop Interactive Architectural Index + Contextual Photography */}
-        <EditorialReveal className={styles.desktopLayout} delay={0.06} distance={DISTANCES.sm}>
+        <div className={styles.desktopLayout}>
           <ul className={styles.practiceList}>
             {practiceCategories.map((category, idx) => {
               const isActive = idx === activeIndex;
               return (
-                <li
+                <motion.li
                   key={category.id}
                   className={`${styles.practiceRow} ${isActive ? styles.practiceRowActive : ''}`}
+                  {...(shouldAnimate
+                    ? {
+                        initial: { opacity: 0, y: 12 },
+                        whileInView: { opacity: 1, y: 0 },
+                        viewport: VIEWPORT_ONCE,
+                        transition: {
+                          duration: 0.56,
+                          delay: idx * 0.055,
+                          ease: EASE_EDITORIAL,
+                        },
+                      }
+                    : {})}
                 >
                   {isActive && (
                     <motion.span
@@ -134,7 +153,7 @@ export default function LegalExpertise() {
                       </a>
                     ))}
                   </div>
-                </li>
+                </motion.li>
               );
             })}
           </ul>
@@ -160,36 +179,26 @@ export default function LegalExpertise() {
                 <motion.div
                   key={activeCategory.id}
                   className={styles.visualOverlay}
-                  initial={shouldAnimate ? { opacity: 0, y: 10 } : false}
+                  initial={shouldAnimate ? { opacity: 0, y: 6 } : false}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={shouldAnimate ? { opacity: 0, y: -6 } : undefined}
+                  exit={shouldAnimate ? { opacity: 0, y: -4 } : undefined}
                   transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
                 >
                   <span className={styles.visualKicker}>
                     {activeCategory.number} · {activeCategory.title}
                   </span>
                   <ul className={styles.visualHighlights}>
-                    {activeCategory.highlights.map((bullet, bIdx) => (
-                      <motion.li
-                        key={bullet}
-                        className={styles.visualBullet}
-                        initial={shouldAnimate ? { opacity: 0, x: -6 } : false}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          duration: 0.3,
-                          delay: bIdx * 0.045,
-                          ease: EASE_EDITORIAL,
-                        }}
-                      >
+                    {activeCategory.highlights.map((bullet) => (
+                      <li key={bullet} className={styles.visualBullet}>
                         {bullet}
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </motion.div>
               </AnimatePresence>
             </div>
           </aside>
-        </EditorialReveal>
+        </div>
 
         {/* Independent Accessible Mobile Accordion (Zero Hover Dependency) */}
         <div className={styles.mobileAccordion}>
@@ -246,7 +255,10 @@ export default function LegalExpertise() {
                             <a
                               key={sub.slug}
                               href={sub.href}
-                              onClick={(e) => navigate(sub.href, e)}
+                              onClick={(e) => {
+                                trackExpertiseNavigation(sub.slug, '/#expertise');
+                                navigate(sub.href, e);
+                              }}
                               className={styles.subServiceAnchor}
                             >
                               <span>{sub.label}</span>
@@ -276,12 +288,14 @@ export default function LegalExpertise() {
           </Button>
           <Button
             variant="editorialLink"
-            href={expertiseSection.secondaryCta.href}
-            external={expertiseSection.secondaryCta.external}
-            onClick={
-              !expertiseSection.secondaryCta.external
-                ? (e) => navigate(expertiseSection.secondaryCta.href, e)
-                : undefined
+            href={serviceMailtoHref}
+            external={false}
+            onClick={() =>
+              trackEmailCtaClick(
+                expertiseSection.secondaryCta.label,
+                '/#expertise',
+                selectedPracticeTitle
+              )
             }
           >
             {expertiseSection.secondaryCta.label}

@@ -543,6 +543,142 @@
 }
 
 /* ==========================================================================
+   UAE CONTEXT, FAQ ACCORDION & RELATED SERVICES
+   ========================================================================== */
+
+.contextBlock,
+.faqBlock,
+.relatedServicesBlock {
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: clamp(2rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--vlegal-hairline-jade);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.contextCopy {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.975rem;
+  line-height: 1.72;
+  color: rgba(246, 241, 232, 0.86);
+  max-width: 65ch;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vlegal-hairline-jade);
+  margin-top: 0.25rem;
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--vlegal-hairline-jade);
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  cursor: pointer;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--vlegal-ivory);
+  transition: color var(--vlegal-transition-fast);
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary:hover {
+  color: var(--vlegal-sage);
+}
+
+.faqPlus {
+  flex-shrink: 0;
+  font-family: var(--font-vlegal-sans);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--vlegal-sage);
+  transition: transform 0.22s ease;
+}
+
+.faqItem[open] .faqPlus {
+  transform: rotate(45deg);
+}
+
+.faqAnswer {
+  padding-bottom: 1.15rem;
+  padding-right: 1.75rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--vlegal-text-muted);
+}
+
+.scopeCtaRow {
+  margin-top: 0.85rem;
+}
+
+.relatedServicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.relatedServiceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.05rem 1.1rem;
+  border: 1px solid var(--vlegal-hairline);
+  background: rgba(12, 26, 19, 0.55);
+  transition:
+    border-color var(--vlegal-transition-fast),
+    background-color var(--vlegal-transition-fast);
+}
+
+.relatedServiceCard:hover {
+  border-color: var(--vlegal-sage);
+  background: rgba(18, 38, 28, 0.8);
+}
+
+.relatedServiceEyebrow {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vlegal-sage);
+}
+
+.relatedServiceTitle {
+  font-family: var(--font-playfair);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vlegal-ivory);
+}
+
+.relatedServiceMeta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--vlegal-text-muted);
+}
+
+/* ==========================================================================
    MOBILE & TABLET RESPONSIVE
    ========================================================================== */
 

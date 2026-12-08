@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X, ArrowRight, Phone, Mail } from 'lucide-react';
 import { navItems, consultationCta, directContact } from '../../data/navigation';
 import { navigate } from '../../utils/router';
+import { isMailtoHref } from '../../utils/contactEmail';
+import { trackEmailCtaClick, trackPhoneClick } from '../../utils/analytics';
 import Button from '../ui/Button';
 import styles from './MobileMenu.module.css';
 
@@ -31,6 +33,11 @@ export default function MobileMenu({ isOpen, onClose }) {
   }, [isOpen, onClose]);
 
   const handleLinkClick = (e, href) => {
+    if (isMailtoHref(href)) {
+      trackEmailCtaClick(consultationCta.label, 'mobile-menu');
+      onClose();
+      return;
+    }
     if (href.startsWith('#') || href.startsWith('/')) {
       onClose();
       setTimeout(() => navigate(href), 140);
@@ -104,11 +111,19 @@ export default function MobileMenu({ isOpen, onClose }) {
             </Button>
 
             <div className={styles.contactRow}>
-              <a href={directContact.phoneHref} className={styles.contactLink}>
+              <a
+                href={directContact.phoneHref}
+                className={styles.contactLink}
+                onClick={() => trackPhoneClick('mobile-menu')}
+              >
                 <Phone size={14} strokeWidth={1.6} aria-hidden="true" />
                 <span>{directContact.phoneLabel}</span>
               </a>
-              <a href={directContact.emailHref} className={styles.contactLink}>
+              <a
+                href={directContact.emailHref}
+                className={styles.contactLink}
+                onClick={() => trackEmailCtaClick('Mobile Menu Email', 'mobile-menu')}
+              >
                 <Mail size={14} strokeWidth={1.6} aria-hidden="true" />
                 <span>{directContact.email}</span>
               </a>

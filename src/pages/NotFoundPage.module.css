@@ -1,0 +1,58 @@
+.pageMain {
+  background-color: var(--vlegal-black-forest);
+}
+
+.heroBand {
+  min-height: 68svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--vlegal-nav-height-desktop) + 3rem);
+  padding-bottom: 4.5rem;
+  background: radial-gradient(
+    ellipse 72% 65% at 50% 25%,
+    #19281C 0%,
+    #0C170F 56%,
+    #07100B 100%
+  );
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: var(--font-vlegal-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vlegal-soft-jade);
+}
+
+.title {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  color: var(--vlegal-ivory);
+}
+
+.copy {
+  font-family: var(--font-vlegal-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--vlegal-text-body);
+  max-width: 54ch;
+}
+
+.actions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}

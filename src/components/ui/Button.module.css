@@ -1,6 +1,5 @@
 .btn {
   position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -18,15 +17,13 @@
     background-color var(--vlegal-transition-fast),
     color var(--vlegal-transition-fast),
     border-color var(--vlegal-transition-fast),
-    transform var(--vlegal-dur-micro) var(--vlegal-ease),
-    box-shadow var(--vlegal-transition-fast);
+    transform var(--vlegal-dur-micro) var(--vlegal-ease);
   cursor: pointer;
 }
 
 .label,
 .icon {
   position: relative;
-  z-index: 1;
 }
 
 .label {
@@ -40,50 +37,28 @@
   transition: transform var(--vlegal-transition-fast);
 }
 
-/* Primary Consultation CTA: Warm Ivory Fill with Black Forest Ink + Sheen Glide */
+/* Primary Consultation CTA: Warm Ivory Fill with Black Forest Ink */
 .primary {
   background-color: var(--vlegal-ivory);
   color: var(--vlegal-black-forest);
   border: 1px solid var(--vlegal-ivory);
 }
 
-.primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 80%
-  );
-  transform: translate3d(-120%, 0, 0);
-  transition: transform 540ms var(--vlegal-ease);
-  pointer-events: none;
-}
-
 .primary:hover {
   background-color: var(--vlegal-ivory-peak);
   border-color: var(--vlegal-ivory-peak);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(7, 16, 11, 0.32);
-}
-
-.primary:hover::before {
-  transform: translate3d(120%, 0, 0);
 }
 
 .primary:active {
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.988);
 }
 
 .primary:hover .icon {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 /* Understated Editorial Secondary Link (Bottom hairline with smooth draw) */
 .editorialLink {
-  overflow: visible;
   min-height: 40px;
   padding: 0.4rem 0;
   gap: 0.5rem;
@@ -124,11 +99,5 @@
 }
 
 .editorialLink:hover .icon {
-  transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .primary::before {
-    display: none;
-  }
+  transform: translateX(3px);
 }

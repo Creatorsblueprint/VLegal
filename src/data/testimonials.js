@@ -1,9 +1,11 @@
+import { getGeneralConsultationMailto } from '../utils/contactEmail';
+
 export const testimonialsSection = {
   eyebrow: 'CLIENT EXPERIENCES',
   heading: 'In their own words.',
   cta: {
     label: 'Speak to Our Team',
-    href: '#consultation',
+    href: getGeneralConsultationMailto(),
     external: false,
   },
   atmosphericPhoto: {

@@ -15,6 +15,7 @@ import {
   useMotionCapability,
 } from '../../utils/motion';
 import { navigate } from '../../utils/router';
+import { trackEmailCtaClick } from '../../utils/analytics';
 import Button from '../ui/Button';
 import styles from './OurImpact.module.css';
 
@@ -24,14 +25,13 @@ export default function OurImpact() {
   const { shouldAnimate, isMobile } = useMotionCapability();
   const isHighlighted = useAnchorHighlight('impact', 1650);
 
-  const parallaxActive = shouldAnimate && !isMobile;
+  const isDesktopScroll = shouldAnimate && !isMobile;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const ambientY = useTransform(scrollYProgress, [0, 1], ['-32px', '32px']);
-  const ambientOpacity = useTransform(scrollYProgress, [0, 0.35, 0.7, 1], [0.45, 0.9, 0.9, 0.45]);
-  const mediaDepthY = useTransform(scrollYProgress, [0, 1], ['-8px', '8px']);
+  const chapterVeilOpacity = useTransform(scrollYProgress, [0, 0.28, 1], [0.44, 0, 0]);
+  const mediaDepthY = useTransform(scrollYProgress, [0, 1], ['-10px', '10px']);
 
   const leadStory = featuredImpactStories.find((s) => s.featured) || featuredImpactStories[0];
   const supportingStories = featuredImpactStories.filter((s) => s.id !== leadStory.id);
@@ -68,6 +68,16 @@ export default function OurImpact() {
         }
       : {};
 
+  const maskRevealProps = (delay = 0) =>
+    shouldAnimate
+      ? {
+          initial: { clipPath: 'inset(7% 0% 0% 0%)', opacity: 0.72 },
+          whileInView: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 },
+          viewport: VIEWPORT_ONCE,
+          transition: { duration: 0.88, delay, ease: EASE_EDITORIAL },
+        }
+      : {};
+
   return (
     <section
       ref={sectionRef}
@@ -76,12 +86,14 @@ export default function OurImpact() {
       data-highlighted={isHighlighted ? 'true' : 'false'}
       aria-labelledby="vlegal-impact-heading"
     >
-      {/* Scroll-driven architectural lighting wash */}
-      <motion.div
-        className={styles.ambientLight}
-        aria-hidden="true"
-        style={parallaxActive ? { y: ambientY, opacity: ambientOpacity } : undefined}
-      />
+      {/* Chapter emergence shadow veil easing off as visitor enters Our Impact */}
+      {shouldAnimate && (
+        <motion.div
+          className={styles.chapterShadowVeil}
+          aria-hidden="true"
+          style={{ opacity: chapterVeilOpacity }}
+        />
+      )}
 
       <div className={`vlegal-container ${styles.impactInner}`}>
         {/* Section Header */}
@@ -98,32 +110,23 @@ export default function OurImpact() {
         </header>
 
         {/* Featured Story 01: Humanitarian Legal Assistance */}
-        <motion.article className={styles.leadStory} {...revealProps(0.06)}>
-          <button
-            type="button"
-            className={styles.leadMediaWrap}
-            onClick={() => setActiveStory(leadStory)}
-            aria-label={`${leadStory.ctaLabel}: ${leadStory.headline}`}
-          >
+        <article className={styles.leadStory}>
+          <motion.figure className={styles.leadMediaWrap} {...maskRevealProps(0.06)}>
             <motion.img
               src={leadStory.imageSrc}
               alt={leadStory.imageAlt}
               className={styles.leadMedia}
-              style={parallaxActive ? { y: mediaDepthY } : undefined}
+              style={isDesktopScroll ? { y: mediaDepthY } : undefined}
               loading="lazy"
               decoding="async"
             />
             <div className={styles.mediaScrim} aria-hidden="true" />
-            <span className={styles.mediaCaption}>
+            <figcaption className={styles.mediaCaption}>
               {leadStory.number} · {leadStory.illustrativeNote}
-            </span>
-            <span className={styles.mediaExploreCue} aria-hidden="true">
-              <span>{leadStory.ctaLabel}</span>
-              <ArrowRight size={13} strokeWidth={1.7} />
-            </span>
-          </button>
+            </figcaption>
+          </motion.figure>
 
-          <div className={styles.leadContent}>
+          <motion.div className={styles.leadContent} {...revealProps(0.1)}>
             <span className={styles.storyCategory}>{leadStory.category}</span>
             <h3 className={styles.leadHeadline}>{leadStory.headline}</h3>
             <p className={styles.leadSummary}>{leadStory.summary}</p>
@@ -138,59 +141,67 @@ export default function OurImpact() {
                 <span>{leadStory.ctaLabel}</span>
                 <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </button>
+              <a
+                href={leadStory.href}
+                onClick={(e) => navigate(leadStory.href, e)}
+                className={styles.storyPageLink}
+              >
+                <span>Case Page</span>
+                <ArrowRight size={13} strokeWidth={1.65} aria-hidden="true" />
+              </a>
             </div>
-          </div>
-        </motion.article>
+          </motion.div>
+        </article>
 
         <EditorialRule className={styles.sectionRule} delay={0.05} />
 
         {/* Asymmetric Supporting Stories 02 & 03 */}
         <div className={styles.supportingGrid}>
           {supportingStories.map((story, idx) => (
-            <motion.article
-              key={story.id}
-              className={styles.supportingStory}
-              {...revealProps(0.08 + idx * 0.08)}
-            >
-              <button
-                type="button"
+            <article key={story.id} className={styles.supportingStory}>
+              <motion.figure
                 className={styles.supportingMediaWrap}
-                onClick={() => setActiveStory(story)}
-                aria-label={`${story.ctaLabel}: ${story.headline}`}
+                {...maskRevealProps(0.08 + idx * 0.08)}
               >
                 <motion.img
                   src={story.imageSrc}
                   alt={story.imageAlt}
                   className={styles.supportingMedia}
-                  style={parallaxActive ? { y: mediaDepthY } : undefined}
+                  style={isDesktopScroll ? { y: mediaDepthY } : undefined}
                   loading="lazy"
                   decoding="async"
                 />
                 <div className={styles.mediaScrim} aria-hidden="true" />
-                <span className={styles.mediaCaption}>
+                <figcaption className={styles.mediaCaption}>
                   {story.number} · {story.illustrativeNote}
-                </span>
-                <span className={styles.mediaExploreCue} aria-hidden="true">
-                  <span>{story.ctaLabel}</span>
-                  <ArrowRight size={13} strokeWidth={1.7} />
-                </span>
-              </button>
+                </figcaption>
+              </motion.figure>
 
-              <div className={styles.supportingBody}>
+              <motion.div className={styles.supportingBody} {...revealProps(0.12 + idx * 0.08)}>
                 <span className={styles.storyCategory}>{story.category}</span>
                 <h3 className={styles.supportingHeadline}>{story.headline}</h3>
                 <p className={styles.supportingSummary}>{story.summary}</p>
 
-                <button
-                  type="button"
-                  className={styles.storyLink}
-                  onClick={() => setActiveStory(story)}
-                >
-                  <span>{story.ctaLabel}</span>
-                  <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                </button>
-              </div>
-            </motion.article>
+                <div className={styles.storyActionWrap}>
+                  <button
+                    type="button"
+                    className={styles.storyLink}
+                    onClick={() => setActiveStory(story)}
+                  >
+                    <span>{story.ctaLabel}</span>
+                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                  <a
+                    href={story.href}
+                    onClick={(e) => navigate(story.href, e)}
+                    className={styles.storyPageLink}
+                  >
+                    <span>Case Page</span>
+                    <ArrowRight size={13} strokeWidth={1.65} aria-hidden="true" />
+                  </a>
+                </div>
+              </motion.div>
+            </article>
           ))}
         </div>
 
@@ -201,21 +212,17 @@ export default function OurImpact() {
               variant="primary"
               href={impactSection.primaryCta.href}
               external={impactSection.primaryCta.external}
+              onClick={() => trackEmailCtaClick(impactSection.primaryCta.label, '/#impact')}
               icon={<ArrowRight size={15} strokeWidth={1.85} aria-hidden="true" />}
             >
               {impactSection.primaryCta.label}
             </Button>
             <Button
               variant="editorialLink"
-              href={impactSection.secondaryCta.href}
-              external={impactSection.secondaryCta.external}
-              onClick={
-                !impactSection.secondaryCta.external
-                  ? (e) => navigate(impactSection.secondaryCta.href, e)
-                  : undefined
-              }
+              href="/impact"
+              onClick={(e) => navigate('/impact', e)}
             >
-              {impactSection.secondaryCta.label}
+              View All Impact &amp; Cases
             </Button>
           </div>
           <p className={styles.disclaimer}>{impactSection.disclaimer}</p>
@@ -316,18 +323,23 @@ export default function OurImpact() {
                       variant="primary"
                       href={impactSection.secondaryCta.href}
                       external={impactSection.secondaryCta.external}
-                      onClick={
-                        !impactSection.secondaryCta.external
-                          ? (e) => {
-                              e.preventDefault();
-                              setActiveStory(null);
-                              setTimeout(() => navigate(impactSection.secondaryCta.href), 80);
-                            }
-                          : undefined
-                      }
+                      onClick={() => {
+                        trackEmailCtaClick(impactSection.secondaryCta.label, activeStory.href);
+                        setActiveStory(null);
+                      }}
                       icon={<ArrowRight size={15} strokeWidth={1.85} aria-hidden="true" />}
                     >
-                      Discuss Your Case
+                      {impactSection.secondaryCta.label}
+                    </Button>
+                    <Button
+                      variant="editorialLink"
+                      href={activeStory.href}
+                      onClick={(e) => {
+                        setActiveStory(null);
+                        navigate(activeStory.href, e);
+                      }}
+                    >
+                      Open Full Case Page
                     </Button>
                   </div>
                 </motion.div>

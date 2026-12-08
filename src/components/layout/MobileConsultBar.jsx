@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
 import { consultationCta, directContact } from '../../data/navigation';
 import { EASE_EDITORIAL, useMotionCapability } from '../../utils/motion';
+import { trackEmailCtaClick, trackPhoneClick } from '../../utils/analytics';
 import { navigate } from '../../utils/router';
 import styles from './MobileConsultBar.module.css';
 
@@ -80,14 +81,15 @@ export default function MobileConsultBar() {
               href={directContact.phoneHref}
               className={styles.phoneBtn}
               aria-label={`Call ${directContact.phoneLabel}`}
+              onClick={() => trackPhoneClick('mobile-consult-bar')}
             >
               <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
             </a>
 
             <a
               href={consultationCta.href}
-              onClick={(e) => navigate(consultationCta.href, e)}
               className={styles.consultBtn}
+              onClick={() => trackEmailCtaClick(consultationCta.label, 'mobile-consult-bar')}
             >
               <span>{consultationCta.label}</span>
               <ArrowRight size={14} strokeWidth={1.8} className={styles.btnArrow} aria-hidden="true" />

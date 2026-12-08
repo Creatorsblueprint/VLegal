@@ -1,0 +1,330 @@
+.slideBody {
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.introBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   PAGE 2: GOOGLE SERP PREVIEWS + FIELD LEDGER
+   ========================================================================== */
+
+.page2Grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.serpColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.serpCard {
+  background-color: #FFFFFF;
+  border: 1px solid var(--dd-border);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.serpSiteRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.serpIconWrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #0B1912;
+  border: 1px solid #D9C48B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.serpFavicon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.serpSiteMeta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.serpSiteName {
+  font-family: var(--font-dd-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #202124;
+}
+
+.serpUrl {
+  font-family: var(--font-dd-sans);
+  font-size: 0.72rem;
+  color: #4D5156;
+}
+
+.serpTitle {
+  font-family: var(--font-dd-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1A0DAB;
+  letter-spacing: -0.01em;
+}
+
+.serpDesc {
+  margin: 0;
+  font-family: var(--font-dd-sans);
+  font-size: 0.825rem;
+  line-height: 1.48;
+  color: #4D5156;
+}
+
+.serpSitelinks,
+.serpRichTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #EFEAE2;
+}
+
+.serpSitelinks span {
+  font-family: var(--font-dd-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1A0DAB;
+  background-color: #F4F7FC;
+  padding: 3px 9px;
+}
+
+.serpRichTags span {
+  font-family: var(--font-dd-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dd-ink-body);
+  background-color: var(--dd-cream);
+  border: 1px solid var(--dd-border);
+  padding: 3px 9px;
+}
+
+.fieldsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fieldLedger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--dd-border);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.fieldNum {
+  font-family: var(--font-dd-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dd-blueprint);
+}
+
+.fieldContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fieldTitle {
+  font-family: var(--font-dd-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dd-ink);
+  letter-spacing: -0.01em;
+}
+
+.fieldCopy {
+  font-family: var(--font-dd-sans);
+  font-size: 0.8rem;
+  line-height: 1.44;
+  color: var(--dd-ink-body);
+}
+
+/* ==========================================================================
+   PAGE 3: INDEXED PAGES & LAUNCH
+   ========================================================================== */
+
+.page3Grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.archPanel,
+.archPanelCompact {
+  background-color: var(--dd-paper);
+  border: 1px solid var(--dd-border);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.routeList,
+.slugList,
+.launchList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.routeItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.routeItem:last-child,
+.slugItem:last-child,
+.launchItem:last-child {
+  border-bottom: none;
+}
+
+.routePath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--dd-blueprint);
+}
+
+.routeLabel {
+  font-family: var(--font-dd-sans);
+  font-size: 0.78rem;
+  color: var(--dd-ink-body);
+}
+
+.slugLead {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--dd-ink-muted);
+  margin-top: -4px;
+}
+
+.slugItem {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 6.5px 0;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.slugIndex {
+  font-family: var(--font-dd-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dd-ink-muted);
+}
+
+.slugCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--dd-ink);
+}
+
+.panelNote {
+  margin: auto 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--dd-border);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--dd-ink-muted);
+}
+
+.launchColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.statNum {
+  font-family: var(--font-dd-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--dd-ink);
+}
+
+.statText {
+  font-size: 0.79rem;
+  line-height: 1.42;
+  color: var(--dd-ink-body);
+}
+
+.safeguardNote {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--dd-ink-muted);
+}
+
+.launchItem {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--dd-border);
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--dd-ink-body);
+}
+
+.launchStep {
+  font-family: var(--font-dd-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dd-blueprint);
+}

@@ -2,14 +2,17 @@
   "name": "vlegal-redesign",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://vishaltinani.com",
   "type": "module",
   "description": "VLegal Homepage Hero Redesign & Daydream by CreatorsBlueprint Proposal",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender-seo.mjs",
+    "deploy": "gh-pages -d dist -t true",
     "preview": "vite preview",
     "capture:before": "node scripts/capture-existing.js",
-    "export:proposal": "node scripts/export-preview.js"
+    "export:proposal": "node scripts/export-preview.js",
+    "export:seo-plan": "node scripts/export-seo-plan.js"
   },
   "dependencies": {
     "framer-motion": "^12.4.10",
@@ -19,6 +22,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "gh-pages": "^6.3.0",
     "playwright": "^1.50.1",
     "vite": "^6.2.0"
   }
