@@ -1,0 +1,243 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - link [ref=e5] [cursor=pointer]:
+      - /url: /
+      - img "vLegal Logo" [ref=e6]
+    - generic [ref=e7]:
+      - link "Our Expertise" [ref=e8] [cursor=pointer]:
+        - /url: /
+      - link "Blogs & Casestudies" [ref=e9] [cursor=pointer]:
+        - /url: /
+      - link "About VLegal" [ref=e10] [cursor=pointer]:
+        - /url: /about-us
+      - link "Contact Us" [ref=e11] [cursor=pointer]:
+        - /url: /
+  - generic [ref=e12]:
+    - generic [ref=e14]: Your browser does not support the video tag.
+    - paragraph [ref=e18]: Draft Legal Documents
+    - paragraph [ref=e22]: Schedule Your Legal Appointment
+    - paragraph [ref=e24]: “Always consult before you commit. Know your rights.”
+    - paragraph [ref=e28]: Legal advice now just a call away
+    - generic [ref=e29]:
+      - heading "Secure. Trusted. Legal Guidance" [level=1] [ref=e33]
+      - paragraph [ref=e34]: Navigate legal complexities with clarity. VLegal provides expert legal solutions that you can count on.
+      - button "Book a Free Consultation" [ref=e35]
+  - generic [ref=e37]:
+    - paragraph [ref=e39]: Years of serving clients around the world
+    - paragraph [ref=e41]: Offices (Dubai, DIFC, and Abu Dhabi)
+    - paragraph [ref=e43]: Lawyers & Local Advocates
+    - paragraph [ref=e45]: Cases won for the firm's UAE and international clients across the Gulf region.
+  - generic [ref=e46]:
+    - heading "Our Expertise" [level=2] [ref=e48]
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - heading "Corporate Restructuring" [level=3] [ref=e55]
+        - paragraph [ref=e56]: Our legal professionals will simplify the complex process of restructuring your business...
+        - link "Learn More →" [ref=e57] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e58]: →
+      - generic [ref=e59]:
+        - heading "Contractual Law" [level=3] [ref=e63]
+        - paragraph [ref=e64]: We recognize that a good contract can save our clients from a plethora of legal issues...
+        - link "Learn More →" [ref=e65] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e66]: →
+      - generic [ref=e67]:
+        - heading "Real Estate Law" [level=3] [ref=e71]
+        - paragraph [ref=e72]: Best real-estate lawyers of RAK and Dubai are serving comprehensive client needs...
+        - link "Learn More →" [ref=e73] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e74]: →
+      - generic [ref=e75]:
+        - heading "Litigation & Dispute" [level=3] [ref=e79]
+        - paragraph [ref=e80]: We provide expert litigation services to defend your interests at every level...
+        - link "Learn More →" [ref=e81] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e82]: →
+      - generic [ref=e83]:
+        - heading "Family and Inheritance Law" [level=3] [ref=e87]
+        - paragraph [ref=e88]: Compassionate legal guidance for sensitive family and inheritance matters...
+        - link "Learn More →" [ref=e89] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e90]: →
+      - generic [ref=e91]:
+        - heading "Debt Collection" [level=3] [ref=e95]
+        - paragraph [ref=e96]: Efficient and lawful debt recovery solutions tailored to your business needs...
+        - link "Learn More →" [ref=e97] [cursor=pointer]:
+          - /url: "#"
+          - text: Learn More
+          - generic [ref=e98]: →
+  - generic [ref=e101]:
+    - img "Logo 1"
+    - img "Logo 2"
+    - img "Logo 3"
+    - img "Logo 4"
+    - img "Logo 1"
+    - img "Logo 2"
+    - img "Logo 3"
+    - img "Logo 4"
+    - img "Logo 1"
+    - img "Logo 2"
+    - img "Logo 3"
+    - img "Logo 4"
+  - generic [ref=e103]:
+    - heading "Legal Insights & Case Studies" [level=2] [ref=e105]
+    - generic [ref=e106]:
+      - generic [ref=e107]:
+        - 'img "Landmark Case Analysis: Data Privacy 2025" [ref=e108]'
+        - generic [ref=e109]:
+          - generic [ref=e110]: Case Study
+          - 'heading "Landmark Case Analysis: Data Privacy 2025" [level=3] [ref=e111]'
+          - paragraph [ref=e112]: June 10, 2025
+          - paragraph [ref=e113]: An in‑depth review of this year’s most decisive data privacy verdict and its implications for businesses.
+      - generic [ref=e114]:
+        - img "5 Startup Legal Tips for Founders" [ref=e115]
+        - generic [ref=e116]:
+          - generic [ref=e117]: Blog
+          - heading "5 Startup Legal Tips for Founders" [level=3] [ref=e118]
+          - paragraph [ref=e119]: June 5, 2025
+          - paragraph [ref=e120]: Essential legal advice on incorporation, contracts, and IP protection for early‑stage startups.
+      - generic [ref=e121]:
+        - img "Why Brand Protection Matters in 2025" [ref=e122]
+        - generic [ref=e123]:
+          - generic [ref=e124]: Blog
+          - heading "Why Brand Protection Matters in 2025" [level=3] [ref=e125]
+          - paragraph [ref=e126]: June 2, 2025
+          - paragraph [ref=e127]: Understanding trademark protection, infringement risks, and brand enforcement strategies.
+  - generic [ref=e128]:
+    - generic [ref=e129]:
+      - heading "Legal FAQs" [level=2] [ref=e130]
+      - paragraph [ref=e131]: Legal questions can be confusing — but we’re here to make them simple. Here are answers to some of the most common legal queries our clients ask.
+      - generic [ref=e132]:
+        - link "Ask a Question" [ref=e133] [cursor=pointer]:
+          - /url: https://forms.gle/fake-legal-question-form
+        - link "Contact Us" [ref=e134] [cursor=pointer]:
+          - /url: https://forms.gle/fake-legal-contact-form
+    - generic [ref=e135]:
+      - generic [ref=e136]:
+        - generic [ref=e137] [cursor=pointer]:
+          - heading "Do I really need a lawyer for legal issues?" [level=3] [ref=e138]
+          - generic [ref=e139]: +
+        - paragraph [ref=e140]: While some legal matters may seem simple, professional legal advice ensures your rights are protected and that you’re not overlooking important details or consequences.
+      - generic [ref=e141]:
+        - generic [ref=e142] [cursor=pointer]:
+          - heading "How much does it cost to hire a lawyer?" [level=3] [ref=e143]
+          - generic [ref=e144]: +
+        - paragraph [ref=e145]: Legal fees vary based on case complexity, duration, and type. We offer transparent pricing and first consultations are often free to understand your case better.
+      - generic [ref=e146]:
+        - generic [ref=e147] [cursor=pointer]:
+          - heading "What should I bring to my first legal consultation?" [level=3] [ref=e148]
+          - generic [ref=e149]: +
+        - paragraph [ref=e150]: Bring all relevant documents, ID proofs, and any existing legal correspondence. The more information you provide, the better we can advise you.
+      - generic [ref=e151]:
+        - generic [ref=e152] [cursor=pointer]:
+          - heading "How do I know if my case is strong enough to proceed?" [level=3] [ref=e153]
+          - generic [ref=e154]: +
+        - paragraph [ref=e155]: A consultation with our legal team helps assess your case's merits, possible outcomes, and whether legal action is advisable.
+  - generic [ref=e158]:
+    - heading "Contact Us" [level=2] [ref=e159]
+    - paragraph [ref=e160]: Fill out the form below and our legal experts will connect with you.
+    - generic [ref=e161]:
+      - generic [ref=e162]:
+        - generic [ref=e163]:
+          - generic [ref=e164]: Full Name
+          - textbox "John Doe" [ref=e165]
+        - generic [ref=e166]:
+          - generic [ref=e167]: Email Address
+          - textbox "john@example.com" [ref=e168]
+        - generic [ref=e169]:
+          - generic [ref=e170]: Phone Number
+          - textbox "+971-123-4567" [ref=e171]
+        - generic [ref=e172]:
+          - generic [ref=e173]: Legal Area
+          - combobox [ref=e174]:
+            - option "Select an area" [selected]
+            - option "Corporate Law"
+            - option "Real Estate"
+            - option "Family Law"
+            - option "Immigration"
+            - option "Criminal Defense"
+            - option "Tax & Accounting"
+            - option "Other"
+      - generic [ref=e175]:
+        - generic [ref=e176]: Your Message
+        - textbox "Describe your legal concern..." [ref=e177]
+      - button "Send Message" [ref=e179]
+  - contentinfo [ref=e180]:
+    - generic [ref=e181]:
+      - generic [ref=e182]:
+        - img "logo" [ref=e184]
+        - generic [ref=e185]:
+          - paragraph [ref=e186]:
+            - text: "Email:"
+            - link "info@vishaltinani.com" [ref=e187] [cursor=pointer]:
+              - /url: mailto:info@vishaltinani.com
+          - paragraph [ref=e188]:
+            - text: "Email:"
+            - link "legal@vishaltinani.com" [ref=e189] [cursor=pointer]:
+              - /url: mailto:legal@vishaltinani.com
+          - paragraph [ref=e190]:
+            - text: "Phone:"
+            - link "+971563371855" [ref=e191] [cursor=pointer]:
+              - /url: tel:+971563371855
+      - generic [ref=e192]:
+        - heading "Quick Links" [level=3] [ref=e193]
+        - list [ref=e194]:
+          - listitem [ref=e195]:
+            - link "About" [ref=e196] [cursor=pointer]:
+              - /url: /about-us
+          - listitem [ref=e197]:
+            - link "Who we serve" [ref=e198] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e199]:
+            - link "News & Blogs" [ref=e200] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e201]:
+            - link "Contact" [ref=e202] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e203]:
+        - heading "Services" [level=3] [ref=e204]
+        - list [ref=e205]:
+          - listitem [ref=e206]:
+            - link "Terms & Conditions" [ref=e207] [cursor=pointer]:
+              - /url: /terms-n-condition
+          - listitem [ref=e208]:
+            - link "Privacy Policy" [ref=e209] [cursor=pointer]:
+              - /url: /privacy-policy
+          - listitem [ref=e210]:
+            - link "Disclaimer" [ref=e211] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e212]:
+            - link "FAQ" [ref=e213] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e214]:
+        - heading "Follow Us" [level=3] [ref=e215]
+        - list [ref=e216]:
+          - listitem [ref=e217]:
+            - link "Facebook" [ref=e218] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e219]:
+            - link "Twitter" [ref=e220] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e221]:
+            - link "Instagram" [ref=e222] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e223]:
+            - link "LinkedIn" [ref=e224] [cursor=pointer]:
+              - /url: "#"
+    - generic [ref=e225]:
+      - paragraph [ref=e226]: © 2025. All rights reserved.
+      - generic [ref=e227]:
+        - link [ref=e228] [cursor=pointer]:
+          - /url: "#"
+        - link [ref=e231] [cursor=pointer]:
+          - /url: "#"
+        - link [ref=e234] [cursor=pointer]:
+          - /url: "#"
+        - link [ref=e237] [cursor=pointer]:
+          - /url: "#"
