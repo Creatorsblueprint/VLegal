@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender-seo.mjs",
-    "deploy": "gh-pages -d dist -t true",
+    "deploy": "gh-pages -d dist -t",
     "preview": "vite preview",
     "capture:before": "node scripts/capture-existing.js",
     "export:proposal": "node scripts/export-preview.js",
