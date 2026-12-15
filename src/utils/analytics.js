@@ -1,15 +1,19 @@
 // Privacy-safe GA4 analytics helper (captures route & CTA context only; never sensitive legal/email content).
 
+const DEFAULT_GA4_ID = 'G-8W3LN7WJPB';
+
 const GA4_ID =
-  typeof import.meta !== 'undefined' && import.meta.env
-    ? import.meta.env.VITE_GA4_MEASUREMENT_ID || ''
-    : '';
+  (typeof import.meta !== 'undefined' && import.meta.env
+    ? import.meta.env.VITE_GA4_MEASUREMENT_ID
+    : '') || DEFAULT_GA4_ID;
 
 let initialized = false;
 
 export function initAnalytics() {
   if (typeof window === 'undefined' || !GA4_ID || initialized) return;
   initialized = true;
+
+  if (typeof window.gtag === 'function') return;
 
   const script = document.createElement('script');
   script.async = true;
